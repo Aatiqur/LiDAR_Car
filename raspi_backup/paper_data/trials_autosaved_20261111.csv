@@ -1,0 +1,4 @@
+trial_id,time,route,condition,gap_cm,mode,planner,selector,battery_v,result,nav_result,seconds,driven_m,plan_m,odom_m,amcl_err_cm,tape_err_cm,recoveries,stall_s,stalls_over_5s,spin_s,min_laser_m,min_unmapped_m,collision_events,chosen_risk,n_candidates,cause,manual_help,notes
+20261111_081409,2026-11-11 08:14:09,R1-trophy,none,,selector,Dijkstra,risk-v0,14.0,fail,Stopped by user,38.1,0.6,1.018,0.52,66.8,,5,30.3,1,4.8,0.153,0.153,3,0.214,6,,,
+20261111_081516,2026-11-11 08:15:16,R1-trophy,none,,selector,RRT,risk-v0,14.0,fail,Stopped by user,7.6,0.0,0.659,0.0,66.8,,0,0.0,0,0,0.153,0.153,1,0.872,5,,,
+20261111_081619,2026-11-11 08:16:19,R1-trophy,none,,selector,RRT,risk-v0,14.0,success,Reached goal,50.1,1.6,1.065,1.49,8.3,,2,20.6,1,4.9,0.171,0.171,0,0.616,6,,,

@@ -1,0 +1,2 @@
+trial_id,time,route,condition,gap_cm,mode,planner,selector,battery_v,result,nav_result,seconds,driven_m,plan_m,odom_m,amcl_err_cm,tape_err_cm,recoveries,stall_s,stalls_over_5s,spin_s,min_laser_m,min_unmapped_m,collision_events,chosen_risk,n_candidates,cause,manual_help,notes
+20261111_082224,2026-11-11 08:22:24,"(-1.42,-0.42)",none,,selector,RRT,risk-v0,14.0,fail,Stopped: over 120 s limit,120.1,3.75,2.739,3.45,44.8,,14,47.2,5,7.1,0.155,0.224,4,1.492,6,,,

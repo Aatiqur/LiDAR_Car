@@ -1,0 +1,8 @@
+run_no,trial_id,time,batch,route,condition,gap_cm,mode,planner,selector,battery_v,result,nav_result,seconds,driven_m,plan_m,odom_m,amcl_err_cm,tape_err_cm,recoveries,stall_s,stalls_over_5s,spin_s,min_laser_m,min_unmapped_m,collision_events,chosen_risk,n_candidates,cause,manual_help,notes
+1,20261202_062041,2026-12-02 06:20:41,trial1,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,9.3,success,Reached goal,24.5,5.57,5.692,6.03,16.1,2.3,0,0.2,0,0,0.195,0.272,0,2.163,6,,,
+2,20261202_062331,2026-12-02 06:23:31,trial2,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,9.3,success,Reached goal,25.8,5.84,5.733,6.28,17.9,7.6,0,0.2,0,0,0.18,0.19,0,1.851,6,,,
+3,20261202_062501,2026-12-02 06:25:01,trial3,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,9.3,success,Reached goal,24.0,5.47,5.627,5.91,15.8,0,0,0.2,0,0,0.185,0.514,0,1.849,6,,,
+4,20261202_062633,2026-12-02 06:26:33,trial3,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,9.3,success,Reached goal,37.1,6.56,5.676,6.92,6.4,3.6,0,0.2,0,1.2,0.189,0.255,0,1.853,6,,,
+5,20261202_062818,2026-12-02 06:28:18,trial5,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,9.3,success,Reached goal,23.9,5.46,5.627,5.89,16.1,0,0,0.2,0,0,0.211,0.5,0,1.848,6,,,
+6,20261202_063005,2026-12-02 06:30:05,trial6,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,7.59,success,Reached goal,24.9,5.69,5.676,6.07,16.9,5.3,0,0.2,0,0,0.209,0.356,0,1.849,5,,,
+7,20261202_063145,2026-12-02 06:31:45,trial7,"(4.75,1.34)",gap,,Dijkstra,Dijkstra,,7.59,success,Reached goal,24.3,5.51,5.676,5.96,14.8,0,0,0.2,0,0,0.2,0.534,0,1.853,6,,,

@@ -1,0 +1,3 @@
+<library path="rrt_planner">
+  <class type="rrt_planner::RRTPlanner" base_class_type="nav2_core::GlobalPlanner"><description>RRT</description></class>
+</library>

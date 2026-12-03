@@ -1,0 +1,2 @@
+planner,condition,n,success,success_rate,median_s,mean_s,median_driven_m,median_amcl_err_cm,median_tape_err_cm,median_stall_s,median_min_laser_m
+Dijkstra,gap,7,7,1.0,24.5,26.357,5.57,16.1,2.3,0.2,0.195

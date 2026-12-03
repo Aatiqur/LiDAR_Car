@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Control</title>
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--ink:#1c1c1a;--muted:#67665f;--line:#dbd9d2;--go:#14713f;--stop:#c02626;--accent:#1d5fbf;--warn:#8a5a00;--ok:#14713f;
+--free:#ffffff;--occ:#2d2d30;--unk:#d9d7d0;--scan:#2a78d6;--new:#e0218a;--plan:#14913f;--trail:#111111;--goal:#d97a00;--robot:#d1343b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;padding:12px;max-width:1500px;margin:auto;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:4px}
+h1{font-size:16px;margin:0}h2{font-size:12px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+button{font:inherit;font-weight:600;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px;cursor:pointer;min-height:40px}
+button:disabled{opacity:.45;cursor:not-allowed}button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#go{background:var(--go);color:#fff;border-color:var(--go);width:100%;min-height:48px;font-size:16px}#stop{background:var(--stop);color:#fff;border-color:var(--stop);width:100%;min-height:64px;font-size:20px}
+.row{display:flex;gap:8px}.row>*{flex:1}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#state{font-weight:600}#msg{min-height:2.8em;margin-top:2px}.note{color:var(--muted);font-size:13px;margin:6px 0 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tog{display:flex;flex-wrap:wrap;gap:6px 14px}.tog label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:26px}.sw{display:inline-block;width:12px;height:12px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 5px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}.scroll{overflow-x:auto}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--stop);font-weight:600}.good{color:var(--ok);font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;user-select:none;touch-action:none}.pad button{min-height:48px;font-size:18px;touch-action:none}.pad .sp{visibility:hidden}
+input[type=range]{width:100%}label.sl{display:block;margin-top:8px}kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;background:#faf9f6;font-size:12px}
+@media (max-width:980px){main{grid-template-columns:minmax(0,1fr);padding:8px}}
+</style></head><body><main>
+<div class="col">
+ <div class="card"><canvas id="c" aria-label="Room map. Click to choose a goal."></canvas></div>
+ <div class="card"><h2>Layers</h2><div class="tog" id="layers"></div></div>
+ <div class="card"><h2>Planner comparison</h2><div class="row" style="margin-bottom:8px"><button id="cmp" disabled>Compare all at this goal</button><button id="cmpClear">Clear</button></div>
+  <div class="scroll"><table><thead><tr><th>Planner</th><th>Success</th><th>Plan time</th><th>Path length</th><th>Range</th></tr></thead><tbody id="cmpBody"><tr><td colspan="5" class="note">Choose a goal, then compare. The robot does not move.</td></tr></tbody></table></div>
+  <p class="note">Plan time is the median of 5 plans from where the robot is now, on the live costmap.</p></div>
+ <div class="two">
+  <div class="card"><h2>Motion</h2><dl id="dMotion"></dl></div>
+  <div class="card"><h2>LiDAR and obstacles</h2><dl id="dLidar"></dl></div>
+  <div class="card"><h2>Navigation</h2><dl id="dNav"></dl></div>
+  <div class="card"><h2>System</h2><dl id="dSys"></dl></div>
+ </div>
+ <div class="card"><h2>Recent runs</h2><div class="scroll"><table><thead><tr><th>Planner</th><th>Result</th><th>Time</th><th>Error</th><th>Recoveries</th><th>Closest new obstacle</th></tr></thead><tbody id="hist"></tbody></table></div><p class="note">Errors are AMCL estimates, not tape measurements. Runs are saved on the Pi in claude_logs/web_runs.csv.</p></div>
+</div>
+<aside class="col">
+ <div class="card"><h1>Robot Control</h1><div id="state">Connecting…</div><div id="msg"></div></div>
+ <div class="card"><button id="stop">STOP</button><div style="height:8px"></div><button id="go" disabled>Go</button></div>
+ <div class="card"><h2>Path planner</h2><div class="grid3" id="planners"></div><p class="note" id="pnote"></p></div>
+ <div class="card"><h2>Map click does</h2><div class="row"><button id="mGoal" class="on">Choose goal</button><button id="mPose">Set robot position</button></div><p class="note" id="hint"></p></div>
+ <div class="card"><h2>This goal</h2><dl><dt>Goal</dt><dd id="dGoal">—</dd><dt>Path length</dt><dd id="dLen">—</dd><dt>Plan time</dt><dd id="dMs">—</dd><dt>Nearest map wall</dt><dd id="dWall">—</dd><dt>Elapsed</dt><dd id="dEl">—</dd></dl></div>
+ <div class="card"><h2>Manual drive</h2><div class="pad" id="pad"><span class="sp"></span><button data-d="w" aria-label="Forward">▲</button><span class="sp"></span><button data-d="a" aria-label="Turn left">◀</button><button data-d="s" aria-label="Reverse">▼</button><button data-d="d" aria-label="Turn right">▶</button></div>
+  <label class="sl">Speed <span id="linV"></span> m/s<input type="range" id="lin" min="0.08" max="0.25" step="0.01" value="0.15"></label>
+  <label class="sl">Turn <span id="angV"></span> rad/s<input type="range" id="ang" min="0.4" max="1.5" step="0.1" value="1.0"></label>
+  <p class="note">Hold to move, release to stop. Keyboard: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Only forward is blocked by the laser; turning and reverse are not, so watch the robot. After driving, use Set robot position if the laser leaves the walls.</p></div>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
+let M=null,S=null,P=[],mode='goal',press=null,cur=null,base=null,fails=0,holdUntil=0,busy=false,cmapG=null,cmapL=null;
+const COL={GridBased:'#1d5fbf',Dijkstra:'#0b8a6a',ThetaStar:'#7a3fd4',HybridAStar:'#c25400',RRT:'#b5168a',RRTStar:'#6b6b00'};
+const LAYERS=[['scan','Laser on the map','--scan',1],['new','Not in the map','--new',1],['plan','Plan','--plan',1],['trail','Driven path','--trail',1],['cmp','Comparison paths',null,1],['local','Local costmap',null,0],['global','Global costmap',null,0],['grid','1 m grid',null,1]];
+const L={};try{Object.assign(L,JSON.parse(localStorage.getItem('layers')||'{}'))}catch(e){}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+$('layers').innerHTML=LAYERS.map(l=>{if(L[l[0]]===undefined)L[l[0]]=!!l[3];const dot=l[2]?`<span class="sw" style="background:var(${l[2]})"></span>`:'';return `<label><input type="checkbox" data-l="${l[0]}" ${L[l[0]]?'checked':''}>${dot}${l[1]}</label>`}).join('');
+$('layers').onchange=e=>{L[e.target.dataset.l]=e.target.checked;try{localStorage.setItem('layers',JSON.stringify(L))}catch(_){}draw()};
+const HINT={goal:'Click the goal. Press and drag to also set the final direction. Nothing moves until you press Go.',pose:'Press where the robot really is and drag toward its front. Use after moving it by hand.'};
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});return r.json()}
+function setMode(m){mode=m;$('mGoal').classList.toggle('on',m==='goal');$('mPose').classList.toggle('on',m==='pose');$('hint').textContent=HINT[m]}
+$('mGoal').onclick=()=>setMode('goal');$('mPose').onclick=()=>setMode('pose');setMode('goal');
+function show(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':'';if(bad)holdUntil=Date.now()+5000}
+$('go').onclick=async()=>{$('go').disabled=true;const r=await post('/go');if(!r.ok)show(r.message,true)};
+$('stop').onclick=()=>{post('/stop');endDrive()};
+$('cmp').onclick=async()=>{if(!S||!S.goal)return;busy=true;$('cmp').disabled=true;$('cmp').textContent='Comparing…';try{const r=await post('/compare',{x:S.goal.x,y:S.goal.y});show(r.message,!r.ok)}finally{busy=false;$('cmp').textContent='Compare all at this goal'}};
+$('cmpClear').onclick=()=>post('/compare/clear');
+const SC=()=>cv.width/M.w;const X=x=>(x-M.ox)/M.res*SC();const Y=y=>(M.h-(y-M.oy)/M.res)*SC();
+function toWorld(e){const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*cv.width,py=(e.clientY-r.top)/r.height*cv.height;return{x:M.ox+px/SC()*M.res,y:M.oy+(M.h-py/SC())*M.res}}
+function buildBase(){base=document.createElement('canvas');base.width=M.w;base.height=M.h;const b=base.getContext('2d'),im=b.createImageData(M.w,M.h);const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),col=[hex(css('--free')),hex(css('--occ')),hex(css('--unk'))];M.cells.forEach((v,i)=>{const c=col[v];im.data.set([c[0],c[1],c[2],255],i*4)});b.putImageData(im,0,0)}
+function resize(){if(!M)return;const w=Math.min(1800,Math.max(320,Math.round(cv.parentElement.clientWidth*(window.devicePixelRatio||1))));cv.width=w;cv.height=Math.round(w*M.h/M.w);draw()}
+function line(pts,color,w,dash){if(!pts||pts.length<2)return;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.lineJoin='round';ctx.stroke();ctx.setLineDash([])}
+function arrow(x,y,yaw,color,len){const k=SC()/M.res,a=X(x),b=Y(y),e=a+len*k*Math.cos(yaw),f=b-len*k*Math.sin(yaw);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(e,f);ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,cv.width/400);ctx.stroke();const t=Math.atan2(f-b,e-a),h=Math.max(9,cv.width/110);ctx.beginPath();ctx.moveTo(e,f);ctx.lineTo(e-h*Math.cos(t-.5),f-h*Math.sin(t-.5));ctx.lineTo(e-h*Math.cos(t+.5),f-h*Math.sin(t+.5));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function dot(x,y,color,r){ctx.beginPath();ctx.arc(X(x),Y(y),r,0,7);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()}
+function drawCost(c,alpha){if(!c||!c.w)return;const s=c.res/M.res*SC();for(let r=0;r<c.h;r++)for(let q=0;q<c.w;q++){const v=c.d[r*c.w+q];if(v<=0)continue;const hi=v>=99;ctx.fillStyle=hi?`rgba(200,30,30,${alpha+.2})`:`rgba(230,130,20,${alpha*v/99})`;let wx=c.ox+q*c.res,wy=c.oy+(r+1)*c.res;if(c.tf){const co=Math.cos(c.tf[2]),si=Math.sin(c.tf[2]),a=wx,b=wy;wx=c.tf[0]+co*a-si*b;wy=c.tf[1]+si*a+co*b}ctx.fillRect(X(wx),Y(wy),s+.5,s+.5)}}
+function draw(){if(!M||!base)return;ctx.imageSmoothingEnabled=false;ctx.drawImage(base,0,0,cv.width,cv.height);const u=Math.max(1,cv.width/1000),s=SC()/M.res;
+if(L.global)drawCost(cmapG,.45);if(L.local)drawCost(cmapL,.55);
+if(L.grid){ctx.strokeStyle='rgba(90,140,200,.35)';ctx.lineWidth=1;ctx.fillStyle='#555';ctx.font=Math.round(11*u)+'px system-ui';for(let x=Math.ceil(M.ox);x<M.ox+M.w*M.res;x++){ctx.beginPath();ctx.moveTo(X(x),0);ctx.lineTo(X(x),cv.height);ctx.stroke();ctx.fillText(x+' m',X(x)+3,cv.height-4)}for(let y=Math.ceil(M.oy);y<M.oy+M.h*M.res;y++){ctx.beginPath();ctx.moveTo(0,Y(y));ctx.lineTo(cv.width,Y(y));ctx.stroke();ctx.fillText(y+' m',3,Y(y)-3)}}
+if(S){if(L.scan){ctx.fillStyle=css('--scan');const r=Math.max(2,2*u);(S.scan||[]).forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),r,0,7);ctx.fill()})}
+if(L.new){ctx.fillStyle=css('--new');const r=Math.max(3,3.2*u);(S.new_points||[]).forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),r,0,7);ctx.fill()})}
+if(L.cmp)(S.compare||[]).forEach(c=>line(c.path,COL[c.id]||'#444',2.2*u));
+if(L.plan)line(S.plan,css('--plan'),3*u,[8*u,5*u]);if(L.trail)line(S.trail,css('--trail'),3*u);
+if(S.goal){ctx.beginPath();ctx.arc(X(S.goal.x),Y(S.goal.y),.12*s,0,7);ctx.setLineDash([4*u,4*u]);ctx.strokeStyle=css('--goal');ctx.lineWidth=2*u;ctx.stroke();ctx.setLineDash([]);arrow(S.goal.x,S.goal.y,S.goal.yaw,css('--goal'),.2);dot(S.goal.x,S.goal.y,css('--goal'),6*u)}
+if(S.pose){arrow(S.pose[0],S.pose[1],S.pose[2],css('--robot'),.25);dot(S.pose[0],S.pose[1],css('--robot'),8*u)}}
+if(press){const c=mode==='goal'?css('--goal'):css('--accent');dot(press.x,press.y,c,7*u);if(dragged())arrow(press.x,press.y,Math.atan2(cur.y-press.y,cur.x-press.x),c,Math.hypot(cur.x-press.x,cur.y-press.y))}}
+const dragged=()=>press&&cur&&Math.hypot(cur.x-press.x,cur.y-press.y)>.08;
+cv.onpointerdown=e=>{if(!M)return;cv.setPointerCapture(e.pointerId);press=toWorld(e);cur=press;draw()};cv.onpointermove=e=>{if(press){cur=toWorld(e);draw()}};cv.onpointercancel=()=>{press=null;draw()};
+cv.onpointerup=async e=>{if(!press)return;cur=toWorld(e);const p=press,d=dragged(),yaw=d?Math.atan2(cur.y-p.y,cur.x-p.x):null;press=null;draw();
+if(mode==='pose'){if(!d){show('Drag from the robot toward its front, so its direction is set too.',true);return}const r=await post('/initialpose',{x:p.x,y:p.y,yaw});show(r.message,!r.ok);if(r.ok)setMode('goal');return}
+$('msg').textContent='Planning…';$('msg').className='';const r=await post('/plan',{x:p.x,y:p.y,yaw});show(r.message,!r.ok)};
+function dl(id,rows){$(id).innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd class="${r[2]||''}">${r[1]===null||r[1]===undefined?'—':r[1]}</dd>`).join('')}
+const cm=v=>v===null||v===undefined?null:Math.round(v*100)+' cm',deg=r=>(r*180/Math.PI).toFixed(0)+'°';
+function planners(){$('planners').innerHTML=P.map(p=>`<button data-p="${p.id}" class="${S&&S.planner===p.id?'on':''}">${p.name}</button>`).join('');const n=P.find(p=>S&&p.id===S.planner);$('pnote').textContent=n?n.note:''}
+$('planners').onclick=async e=>{const id=e.target.dataset&&e.target.dataset.p;if(!id)return;const r=await post('/planner',{id});show(r.message,!r.ok)};
+function render(){const d=S.details,st={idle:'Waiting for a goal',planned:'Path ready',moving:'Moving to goal'}[S.state]||S.state;$('state').textContent=S.sensors_ok?(d.manual?'Manual drive':st):'Sensors not updating';$('state').className=S.sensors_ok?'':'bad';
+if(!press&&$('msg').textContent!=='Planning…'&&Date.now()>holdUntil)show(S.message,false);$('go').disabled=!(S.state==='planned'&&S.sensors_ok);$('cmp').disabled=busy||!S.goal||S.state==='moving';
+const active=$('planners').querySelector('.on');if(!active||active.dataset.p!==S.planner)planners();
+const i=S.plan_info;$('dGoal').textContent=S.goal?S.goal.x.toFixed(2)+', '+S.goal.y.toFixed(2)+' m':'—';$('dLen').textContent=i?i.length.toFixed(2)+' m':'—';$('dMs').textContent=i?i.ms.toFixed(2)+' ms':'—';$('dWall').textContent=i?Math.round(i.wall*100)+' cm':'—';$('dWall').className=i&&i.wall<.3?'warn':'';$('dEl').textContent=S.elapsed===null?'—':S.elapsed+' / '+S.limit+' s';
+const p=S.pose;dl('dMotion',[['Position',p?p[0].toFixed(2)+', '+p[1].toFixed(2)+' m':null],['Heading',p?deg(p[2]):null],['Speed',d.v.toFixed(2)+' m/s'],['Turn rate',d.w.toFixed(2)+' rad/s'],['Command',d.cmd[0].toFixed(2)+' m/s, '+d.cmd[1].toFixed(2)+' rad/s'],['Wheel ticks L / R',d.ticks?d.ticks.join(' / '):null],['Ticks/s L / R',d.tick_rate?d.tick_rate.join(' / '):null]]);
+dl('dLidar',[['Scan rate',d.scan_hz+' Hz',d.scan_hz<5?'bad':''],['Nearest anything',cm(d.nearest)],['Ahead of robot',cm(d.front),d.front&&d.front<.3?'warn':''],['Not-in-map points',d.new_count],['Nearest not in map',cm(d.nearest_new),d.nearest_new&&d.nearest_new<.4?'warn':''],['Collision monitor',d.collision,d.collision&&d.collision!=='none'?'warn':'']]);
+dl('dNav',[['Planner',(P.find(x=>x.id===S.planner)||{}).name],['Nav2 ready',d.nav_ready?'Yes':'No',d.nav_ready?'good':'bad'],['Distance left',d.fb&&S.state==='moving'?d.fb.remaining.toFixed(2)+' m':null],['Time left (est.)',d.fb&&S.state==='moving'?d.fb.eta+' s':null],['Recoveries',d.fb?d.fb.recoveries:null,d.fb&&d.fb.recoveries?'warn':''],['AMCL std x, y',d.cov?cm(d.cov[0])+', '+cm(d.cov[1]):null],['AMCL std heading',d.cov?d.cov[2].toFixed(1)+'°':null]]);
+dl('dSys',[['Odometry rate',d.odom_hz+' Hz',d.odom_hz<10?'bad':''],['Pi CPU load',d.load,d.load>6?'warn':''],['Pi temperature',d.temp===null?null:d.temp+' °C',d.temp>75?'warn':''],['Battery','Not measured by robot']]);
+const c=S.compare||[];$('cmpBody').innerHTML=c.length?c.map(x=>`<tr><td><span class="sw" style="background:${COL[x.id]||'#444'};margin-right:6px"></span>${x.name}</td><td>${x.ok}/${x.tries}</td><td>${x.ms===null?'—':x.ms+' ms'}</td><td>${x.length===null?'—':x.length+' m'}</td><td>${x.len_min===null?'—':x.len_min+'–'+x.len_max+' m'}</td></tr>`).join(''):'<tr><td colspan="5" class="note">Choose a goal, then compare. The robot does not move.</td></tr>';
+$('hist').innerHTML=(S.history||[]).slice(0,8).map(h=>`<tr><td>${h.planner}</td><td>${h.result}</td><td>${h.seconds} s</td><td>${h.error_cm} cm</td><td>${h.recoveries}</td><td>${h.nearest_new_cm===''?'—':h.nearest_new_cm+' cm'}</td></tr>`).join('')}
+async function poll(){try{S=await (await fetch('/state.json')).json();fails=0;render();draw()}catch(e){if(++fails>2){$('state').textContent='No connection to the robot';$('state').className='bad'}}setTimeout(poll,200)}
+async function pollCost(){try{if(L.global)cmapG=await (await fetch('/costmap/global')).json();if(L.local)cmapL=await (await fetch('/costmap/local')).json()}catch(e){}setTimeout(pollCost,1000)}
+let dTimer=null,dKey=null;const lin=()=>+$('lin').value,ang=()=>+$('ang').value;$('linV').textContent=lin().toFixed(2);$('angV').textContent=ang().toFixed(1);$('lin').oninput=()=>$('linV').textContent=lin().toFixed(2);$('ang').oninput=()=>$('angV').textContent=ang().toFixed(1);
+const CMD={w:()=>[lin(),0],s:()=>[-Math.min(lin(),.15),0],a:()=>[0,ang()],d:()=>[0,-ang()]};
+function beginDrive(k){if(!CMD[k]||dKey===k)return;endDrive(true);dKey=k;const send=async()=>{const c=CMD[k]();const r=await post('/drive',{lin:c[0],ang:c[1]});if(!r.ok)show(r.message,true)};send();dTimer=setInterval(send,120)}
+function endDrive(keep){if(dTimer){clearInterval(dTimer);dTimer=null}if(dKey&&!keep)post('/drive/stop');dKey=null}
+$('pad').addEventListener('pointerdown',e=>{const k=e.target.dataset&&e.target.dataset.d;if(k){e.target.setPointerCapture(e.pointerId);beginDrive(k)}});
+for(const t of['pointerup','pointercancel','lostpointercapture'])$('pad').addEventListener(t,()=>endDrive());
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;const k=e.key.toLowerCase();if(CMD[k]&&!e.repeat)beginDrive(k)});addEventListener('keyup',e=>{if(e.key.toLowerCase()===dKey)endDrive()});addEventListener('blur',()=>endDrive());document.addEventListener('visibilitychange',()=>{if(document.hidden)endDrive()});
+(async()=>{M=await (await fetch('/map.json')).json();P=await (await fetch('/planners.json')).json();buildBase();resize();addEventListener('resize',resize);planners();poll();pollCost()})();
+</script></body></html>

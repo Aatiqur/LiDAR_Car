@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Trials</title>
+<style>
+:root{--ink:#1d2528;--mute:#66706f;--line:#dde2df;--teal:#0f766e;--red:#c0392b;--ok:#2f8a3a;--bg:#f4f5f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#16302d;color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top b{font-size:16px;margin-right:6px}#fit{padding:3px 9px;border-radius:12px;font-size:13px;font-weight:600}
+#msg{flex:1;min-width:180px;font-size:14px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.stop{background:var(--red);color:#fff;border:0;font-weight:700;padding:10px 26px;font-size:16px}
+.go{background:var(--ok);color:#fff;border:0;font-weight:700;font-size:16px;padding:10px 26px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px}
+@media(max-width:950px){.wrap{grid-template-columns:1fr}}
+canvas{width:100%;display:block;background:#d6dad8;border-radius:8px;cursor:crosshair;touch-action:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+label{display:block;font-size:12.5px;color:var(--mute);margin:8px 0 3px}
+select,input{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.big{display:flex;gap:8px;margin-top:12px}.big button{flex:1}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.res div{background:var(--bg);border-radius:6px;padding:6px 8px;font-size:12.5px;color:var(--mute)}.res b{display:block;color:var(--ink);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:600}
+.hint{font-size:13px;color:var(--mute);margin:6px 2px}.good{color:var(--ok)}.bad{color:var(--red)}
+.mapwrap{position:relative}
+#curHud{position:absolute;top:10px;left:10px;background:rgba(22,48,45,.88);color:#fff;padding:4px 10px;border-radius:7px;font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;box-shadow:0 2px 8px #0003}
+</style></head><body>
+<div class="top"><b>Robot Trials</b><span id="fit">fit –</span><button id="loc">Auto-localize</button><button id="locWide">Search whole map</button><button id="calImuBtn" style="background:#0f766e;color:#fff;border:0;font-weight:600">Calibrate IMU (15s)</button><span id="msg">Loading…</span><button class="stop" id="stop">STOP</button></div>
+<div class="wrap">
+<div>
+ <div class="mapwrap">
+  <canvas id="cv"></canvas>
+  <div id="curHud">x: — , y: —</div>
+ </div>
+ <div class="hint">Tap the map to set the goal. Drag to also set the final direction. <span id="gtxt"></span> <button id="lockGoal" style="padding:3px 9px;font-size:12px;margin-left:6px">Lock Goal</button> <button id="setViaBtn" type="button" style="padding:3px 9px;font-size:12px">Pick Via (3rd pt)</button> <button id="clrViaBtn" type="button" style="padding:3px 9px;font-size:12px;display:none">Clear Via</button> · <span id="curPos" style="font-family:ui-monospace,monospace">cursor: —</span></div>
+ <div class="hint" id="markBtns" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+  <span style="color:#2563eb;font-weight:700">● S (Blue): S1, S2, S3</span>
+  <span style="color:#ec4899;font-weight:700;margin-left:6px">● Click G (Pink):</span>
+ </div>
+ <div id="routeHint" class="hint" style="color:var(--teal);font-weight:600"></div>
+</div>
+<div>
+ <div class="card"><h3>Run <span id="batchCount" style="color:var(--mute);font-weight:500"></span></h3>
+  <label>Route Preset (R1–R8)</label>
+  <select id="routeSel"><option value="">(custom / tap map or G)</option></select>
+  <label>Batch / Folder name (for export)</label>
+  <div style="display:flex;gap:6px"><input id="batch" placeholder="e.g. S1_to_G1_Astar" style="flex:1"><button id="autoBatch" type="button" style="white-space:nowrap;padding:6px 10px;font-size:12px">Auto-name</button></div>
+  <label>Planner</label><select id="mode">
+   <option value="selector">Selector (picks for you)</option><option value="GridBased">A*</option><option value="Dijkstra">Dijkstra</option>
+   <option value="ThetaStar">Theta*</option><option value="HybridAStar">Hybrid A*</option><option value="RRT">RRT</option><option value="RRTStar">RRT*</option></select>
+  <label>Obstacle</label><select id="cond"><option value="none">none</option><option value="static_unmapped">box on the path</option><option value="moving_obstacle">moving obstacle</option><option value="gap">narrow gap</option></select>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+   <div><label>Gap width (cm)</label><input id="gapCm" inputmode="decimal" placeholder="e.g. 55"></div>
+   <div><label>Battery voltage</label><input id="bat" inputmode="decimal" placeholder="e.g. 14.2"></div>
+  </div>
+  <label>Localization fault scenario</label>
+  <select id="faultType"><option value="none">none (baseline)</option><option value="symmetry">symmetric corridor</option><option value="lidar_occlusion">dynamic LiDAR occlusion</option><option value="kidnapped_robot">kidnapped robot (KRP)</option></select>
+  <div style="display:flex;gap:6px;margin-top:6px"><button id="faultInBtn" type="button" style="flex:1;padding:6px;font-size:12px" disabled>Mark Fault Injected</button><button id="faultClrBtn" type="button" style="flex:1;padding:6px;font-size:12px" disabled>Fault Cleared</button></div>
+  <div class="big"><button class="go" id="go">GO</button><button id="home">Return to start</button></div>
+  <div id="calInfo" class="hint" style="font-family:ui-monospace,monospace;font-size:12px"></div>
+  <div id="rmsg" class="hint"></div>
+ </div>
+ <div class="card" id="after" style="display:none"><h3>Last run</h3>
+  <div class="res" id="res"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+   <div><label>Tape pos error (cm)</label><input id="tape" inputmode="decimal" placeholder="e.g. 5.5"></div>
+   <div><label>Tape yaw error (deg)</label><input id="tapeYaw" inputmode="decimal" placeholder="optional"></div>
+  </div>
+  <label>Failure cause (if failed / stalled)</label><select id="cause">
+   <option value="">(auto / none)</option><option value="none">none</option><option value="planner_path">planner_path</option>
+   <option value="controller">controller</option><option value="localization">localization</option><option value="motor_battery">motor_battery</option>
+   <option value="unmapped_obstacle">unmapped_obstacle</option><option value="moving_obstacle">moving_obstacle</option><option value="operator">operator</option><option value="other">other</option>
+  </select>
+  <label>Note, optional</label><input id="note">
+  <div class="big"><button class="go" id="save">Save</button><button id="discard">Discard</button></div>
+ </div>
+ <div class="card"><h3>Motor Speed (PWM) <span id="pwmBadge" style="color:var(--mute);font-weight:500"></span></h3>
+  <div class="big" style="margin-top:4px;gap:5px">
+   <button style="padding:5px 6px;font-size:12px" onclick="setPwmPreset(14.0,42,67,72)">14V (72)</button>
+   <button style="padding:5px 6px;font-size:12px" onclick="setPwmPreset(8.4,70,112,120)">120</button>
+   <button style="padding:5px 6px;font-size:12px" onclick="setPwmPreset(8.4,120,160,180)">180</button>
+   <button style="padding:5px 6px;font-size:12px" onclick="setPwmPreset(8.4,150,200,255)">Max 255</button>
+  </div>
+  <label style="display:flex;justify-content:space-between"><span>Max Speed PWM</span><b id="pwmLimV">72</b></label>
+  <input type="range" id="pwmLim" min="20" max="255" step="1" value="72" style="padding:0">
+  <label style="display:flex;justify-content:space-between"><span>Min Run PWM (friction)</span><b id="pwmMinV">42</b></label>
+  <input type="range" id="pwmMin" min="10" max="255" step="1" value="42" style="padding:0">
+  <label style="display:flex;justify-content:space-between"><span>Start Kick PWM</span><b id="pwmKickV">67</b></label>
+  <input type="range" id="pwmKick" min="10" max="255" step="1" value="67" style="padding:0">
+  <div class="big" style="margin-top:8px"><button class="go" id="applyPwmBtn" style="padding:7px">Apply PWM</button></div>
+ </div>
+ <div class="card"><h3>Saved trials &amp; Folder Export <span id="n" style="color:var(--mute)"></span></h3>
+  <table id="sum"></table><table id="rows" style="margin-top:8px"></table>
+  <label>Which runs to include in folder</label>
+  <select id="expScope"><option value="__current__">Current batch only</option><option value="__all__">All active saved runs</option></select>
+  <div class="big"><button class="go" id="dlFolder">Download Folder (.zip)</button></div>
+  <div class="big" style="margin-top:6px"><a href="/lab/trials.csv" style="flex:1"><button style="width:100%">Raw CSV</button></a><button id="archBtn" style="flex:1">Archive &amp; New Batch</button></div>
+ </div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const NAME={GridBased:'A*',Dijkstra:'Dijkstra',ThetaStar:'Theta*',HybridAStar:'Hybrid A*',RRT:'RRT',RRTStar:'RRT*',selector:'Selector'};
+let M,S={},L={},goal=null,goalLocked=false,down=null,base,busy=false;
+async function post(p,b){try{const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{ok:false,message:'Robot not answering'}}}
+function say(m,bad){$('msg').textContent=m||'';$('rmsg').textContent=m||'';$('rmsg').className='hint '+(bad?'bad':'good')}
+const cv=$('cv'),cx=cv.getContext('2d'),R=()=>devicePixelRatio||1;
+// crop to the occupied part of the map so the room fills the screen
+let C;function crop(){let x0=M.w,x1=0,y0=M.h,y1=0;M.cells.forEach((c,i)=>{if(c!=2){const x=i%M.w,y=Math.floor(i/M.w);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
+ const p=2;C={x0:Math.max(0,x0-p),y0:Math.max(0,y0-p),x1:Math.min(M.w-1,x1+p),y1:Math.min(M.h-1,y1+p)}}
+function fit(){const w=cv.getBoundingClientRect().width,cw=C.x1-C.x0+1,ch=C.y1-C.y0+1;cv.width=Math.round(w*R());cv.height=Math.round(w*ch/cw*R());draw()}
+function k(){return cv.width/((C.x1-C.x0+1)*M.res)}
+function w2c(x,y){return[((x-M.ox)/M.res-C.x0)*M.res*k(),((M.h-(y-M.oy)/M.res)-C.y0)*M.res*k()]}
+function c2w(px,py){return[(px/k()/M.res+C.x0)*M.res+M.ox,(M.h-(py/k()/M.res+C.y0))*M.res+M.oy]}
+function buildBase(){base=document.createElement('canvas');base.width=M.w;base.height=M.h;const b=base.getContext('2d'),im=b.createImageData(M.w,M.h);
+ M.cells.forEach((c,i)=>im.data.set([...(c==0?[255,255,255]:c==1?[31,42,48]:[214,218,216]),255],i*4));b.putImageData(im,0,0)}
+function line(p,col,w,dash){if(!p||p.length<2)return;cx.beginPath();cx.strokeStyle=col;cx.lineWidth=w*R();cx.setLineDash(dash?dash.map(v=>v*R()):[]);p.forEach((q,i)=>{const[a,b]=w2c(q[0],q[1]);i?cx.lineTo(a,b):cx.moveTo(a,b)});cx.stroke();cx.setLineDash([])}
+function dot(x,y,r,col){const[a,b]=w2c(x,y);cx.beginPath();cx.arc(a,b,r*R(),0,7);cx.fillStyle=col;cx.fill()}
+const MARK_S=[
+ {name:'S1',x:-0.52,y:0.33},{name:'S2',x:0.66,y:0.77},{name:'S3',x:4.42,y:0.43}
+];
+const MARK_G=[
+ {name:'G1',x:4.75,y:1.34},{name:'G2',x:4.24,y:-0.49},{name:'G3',x:2.11,y:1.15},{name:'G4',x:-0.90,y:-0.23},{name:'G5',x:2.24,y:0.45},{name:'W1',x:-0.95,y:1.50}
+];
+const MARK_ALL=[...MARK_S,...MARK_G];
+const ROUTES_R1_R8=[
+ {id:'R1',tag:'open',label:'R1 — Open (G2 → G1)',start:'G2',sx:4.24,sy:-0.49,syaw:1.57,goal:'G1',gx:4.75,gy:1.34,cond:'none',gap:'',note:'Place at G2 facing North (+90°), clear open bay (~2.06 m)'},
+ {id:'R2',tag:'45cm_gap',label:'R2 — 45 cm Gap (S1 → G5)',start:'S1',sx:-0.52,sy:0.33,syaw:0.0,goal:'G5',gx:2.24,gy:0.45,cond:'gap',gap:'45',note:'Place at S1 facing East (0°), crosses 45 cm gap (~2.84 m)'},
+ {id:'R3',tag:'corner',label:'R3 — Corner (S3 → G3)',start:'S3',sx:4.42,sy:0.43,syaw:3.14,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at S3 facing West (180°), ~90° corner turn into middle bay (~2.59 m)'},
+ {id:'R4',tag:'uturn',label:'R4 — U-turn 3pt (G1 → G5 → G2)',start:'G1',sx:4.75,sy:1.34,syaw:-2.8,via:'G5',vx:2.24,vy:0.45,goal:'G2',gx:4.24,gy:-0.49,cond:'none',gap:'',note:'3-point U-turn: Place at G1 facing SW, drives via G5 (180° loop) → G2 (~5.27 m)'},
+ {id:'R5',tag:'clutter',label:'R5 — Clutter (S1 → G1)',start:'S1',sx:-0.52,sy:0.33,syaw:0.0,goal:'G1',gx:4.75,gy:1.34,cond:'static_unmapped',gap:'',note:'Place at S1 + place 1–2 unmapped boxes in open bays (~5.71 m)'},
+ {id:'R6',tag:'wall',label:'R6 — Along Wall (G4 → W1)',start:'G4',sx:-0.90,sy:-0.23,syaw:1.57,goal:'W1',gx:-0.95,gy:1.50,cond:'none',gap:'',note:'Place at G4 facing North (+90°), hugs West wall → W1 (~1.77 m)'},
+ {id:'R7',tag:'door',label:'R7 — Door (S2 → G2)',start:'S2',sx:0.66,sy:0.77,syaw:-0.5,goal:'G2',gx:4.24,gy:-0.49,cond:'none',gap:'',note:'Place at S2 facing SE, crosses both doorways → G2 (~4.12 m)'},
+ {id:'R8',tag:'diagonal',label:'R8 — Diagonal (G4 → G3)',start:'G4',sx:-0.90,sy:-0.23,syaw:0.5,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at G4 facing NE, diagonal SW→NE across bay & doorway → G3 (~3.78 m)'}
+];
+let activeRoute=null,viaPt=null,pickingVia=false;
+function drawRoutePin(x,y,fill,tag){
+ const[a,b]=w2c(x,y),r=10.5*R();
+ cx.beginPath();cx.arc(a,b,r,0,7);cx.fillStyle=fill;cx.fill();
+ cx.lineWidth=2.5*R();cx.strokeStyle='#ffffff';cx.stroke();
+ cx.font=`800 ${11.5*R()}px system-ui`;
+ const tw=cx.measureText(tag).width;
+ cx.fillStyle=fill;cx.fillRect(a-tw/2-5*R(),b-r-19*R(),tw+10*R(),16*R());
+ cx.fillStyle='#ffffff';cx.fillText(tag,a-tw/2,b-r-7*R());
+}
+function drawLandmark(m,fill,ring){
+ const[a,b]=w2c(m.x,m.y),r=6.5*R();
+ cx.beginPath();cx.arc(a,b,r,0,7);cx.fillStyle=fill;cx.fill();
+ cx.lineWidth=2*R();cx.strokeStyle=ring;cx.stroke();
+ cx.font=`700 ${12*R()}px system-ui`;
+ const tw=cx.measureText(m.name).width;
+ cx.fillStyle='rgba(255,255,255,0.88)';
+ cx.fillRect(a+8*R(),b-16*R(),tw+6*R(),15*R());
+ cx.fillStyle=fill;
+ cx.fillText(m.name,a+11*R(),b-4*R());
+}
+function draw(){if(!base)return;cx.imageSmoothingEnabled=false;const cw=C.x1-C.x0+1,ch=C.y1-C.y0+1;cx.drawImage(base,C.x0,C.y0,cw,ch,0,0,cv.width,cv.height);
+ line(S.plan,'#2a78d6',3,[7,5]);line(S.trail,'#d9622b',3.5);
+ (S.scan||[]).forEach(p=>dot(p[0],p[1],1.6,'#2a78d6'));(S.new_points||[]).forEach(p=>dot(p[0],p[1],2.4,'#c0392b'));
+ MARK_S.forEach(m=>drawLandmark(m,'#2563eb','#ffffff'));
+ MARK_G.forEach(m=>drawLandmark(m,m.name==='W1'?'#0d9488':'#ec4899','#ffffff'));
+ if(activeRoute){
+  const pts=viaPt?[[activeRoute.sx,activeRoute.sy],[viaPt.x,viaPt.y],[activeRoute.gx,activeRoute.gy]]:[[activeRoute.sx,activeRoute.sy],[activeRoute.gx,activeRoute.gy]];
+  line(pts,'rgba(15,118,110,0.60)',3,[6,6]);
+  drawRoutePin(activeRoute.sx,activeRoute.sy,'#16a34a',`START ${activeRoute.start}`);
+  const[sa,sb]=w2c(activeRoute.sx,activeRoute.sy);
+  cx.strokeStyle='#16a34a';cx.lineWidth=3*R();cx.beginPath();cx.moveTo(sa,sb);cx.lineTo(sa+24*R()*Math.cos(activeRoute.syaw),sb-24*R()*Math.sin(activeRoute.syaw));cx.stroke();
+  if(viaPt)drawRoutePin(viaPt.x,viaPt.y,'#d97706',`VIA ${viaPt.label||''}`);
+  drawRoutePin(activeRoute.gx,activeRoute.gy,'#dc2626',`GOAL ${activeRoute.goal}`);
+ }else if(viaPt){
+  if(S.pose)line([[S.pose[0],S.pose[1]],[viaPt.x,viaPt.y]],'rgba(217,119,6,0.55)',2.5,[5,5]);
+  if(goal)line([[viaPt.x,viaPt.y],[goal.x,goal.y]],'rgba(217,119,6,0.55)',2.5,[5,5]);
+  drawRoutePin(viaPt.x,viaPt.y,'#d97706',`VIA ${viaPt.label||''}`);
+ }
+ if(L.home){dot(L.home.x,L.home.y,5,'#0f766e');const[a,b]=w2c(L.home.x,L.home.y);cx.fillStyle='#0f766e';cx.font=`600 ${11*R()}px system-ui`;cx.fillText('run-start',a+8*R(),b+14*R())}
+ if(goal){dot(goal.x,goal.y,activeRoute?5:8,'#c0392b');if(goal.yaw!=null){const[a,b]=w2c(goal.x,goal.y);cx.strokeStyle='#c0392b';cx.lineWidth=3*R();cx.beginPath();cx.moveTo(a,b);cx.lineTo(a+24*R()*Math.cos(goal.yaw),b-24*R()*Math.sin(goal.yaw));cx.stroke()}}
+ if(S.pose){const[x,y,t]=S.pose,[a,b]=w2c(x,y),s=k();cx.save();cx.translate(a,b);cx.rotate(-t);cx.fillStyle='rgba(15,118,110,.4)';cx.strokeStyle='#0f766e';cx.lineWidth=2*R();
+  cx.fillRect(-0.04*s,-0.135*s,0.275*s,0.27*s);cx.strokeRect(-0.04*s,-0.135*s,0.275*s,0.27*s);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0.32*s,0);cx.stroke();cx.restore()}}
+function ev(e){const r=cv.getBoundingClientRect();return c2w((e.clientX-r.left)*R(),(e.clientY-r.top)*R())}
+function syncGoalUI(){
+ $('gtxt').textContent=(viaPt?`Via (${viaPt.x.toFixed(2)}, ${viaPt.y.toFixed(2)}) → `:'')+(goal?`Goal (${goal.x.toFixed(2)}, ${goal.y.toFixed(2)})`+(goalLocked?' [LOCKED]':''):'');
+ const b=$('lockGoal');b.textContent=goalLocked?'Unlock Goal':'Lock Goal';b.style.background=goalLocked?'#0f766e':'#fff';b.style.color=goalLocked?'#fff':'var(--ink)';
+ $('setViaBtn').style.background=pickingVia?'#d97706':'#fff';$('setViaBtn').style.color=pickingVia?'#fff':'var(--ink)';
+ $('clrViaBtn').style.display=viaPt?'':'none';
+}
+cv.onpointermove=e=>{
+ if(!M||!C)return;
+ const p=ev(e);
+ let txt=`x: ${p[0].toFixed(2)} m, y: ${p[1].toFixed(2)} m`;
+ if(S&&S.pose)txt+=`  (dist: ${Math.hypot(p[0]-S.pose[0],p[1]-S.pose[1]).toFixed(2)} m)`;
+ $('curHud').textContent=txt;
+ $('curPos').textContent=`cursor: (${p[0].toFixed(2)}, ${p[1].toFixed(2)}) m`;
+};
+cv.onpointerleave=()=>{
+ $('curHud').textContent='x: — , y: —';
+ $('curPos').textContent='cursor: —';
+};
+cv.onpointerdown=e=>{if(goalLocked)return;down=ev(e)};
+cv.onpointerup=e=>{if(goalLocked||!down)return;const p=ev(e),d=Math.hypot(p[0]-down[0],p[1]-down[1]);
+ if(pickingVia){pickingVia=false;activeRoute=null;$('routeHint').textContent='';syncRouteBtns();viaPt={x:down[0],y:down[1],label:nearMark(MARK_ALL,down[0],down[1])};down=null;syncGoalUI();say('Via turnaround point set. Now set Goal or press GO.');draw();return}
+ activeRoute=null;viaPt=null;$('routeHint').textContent='';syncRouteBtns();goal={x:down[0],y:down[1],yaw:d>0.08?Math.atan2(p[1]-down[1],p[0]-down[0]):null};down=null;
+ try{localStorage.setItem('locked_goal',JSON.stringify(goal));localStorage.removeItem('active_route')}catch(ex){}
+ syncGoalUI();say('Goal set. Press GO.');draw()};
+$('setViaBtn').onclick=()=>{if(goalLocked)return say('Unlock Goal first.',1);pickingVia=!pickingVia;syncGoalUI();if(pickingVia)say('Tap on the map where the robot should turn around (3rd point).')};
+$('clrViaBtn').onclick=()=>{viaPt=null;pickingVia=false;if(activeRoute&&activeRoute.vx!=null){activeRoute=null;syncRouteBtns()}syncGoalUI();draw()};
+$('lockGoal').onclick=()=>{
+ if(!goal)return say('Tap a goal on the map first.',1);
+ goalLocked=!goalLocked;
+ try{localStorage.setItem('goal_locked',goalLocked?'1':'0');localStorage.setItem('locked_goal',JSON.stringify(goal))}catch(ex){}
+ syncGoalUI();say(goalLocked?'Goal locked for repeated runs.':'Goal unlocked.',0);
+};
+MARK_G.forEach(m=>{
+ const btn=document.createElement('button');
+ btn.textContent=`${m.name} (${m.x}, ${m.y})`;
+ btn.style.cssText=m.name==='W1'?'padding:3px 8px;font-size:12px;border-color:#14b8a6;color:#0f766e;background:#f0fdfa':'padding:3px 8px;font-size:12px;border-color:#f472b6;color:#be185d;background:#fdf2f8';
+ btn.onclick=()=>{
+  if(goalLocked)return say('Unlock Goal first to switch target.',1);
+  activeRoute=null;viaPt=null;pickingVia=false;$('routeHint').textContent='';syncRouteBtns();
+  goal={x:m.x,y:m.y,yaw:null};
+  try{localStorage.setItem('locked_goal',JSON.stringify(goal))}catch(ex){}
+  syncGoalUI();say(`Goal ${m.name} (${m.x.toFixed(2)}, ${m.y.toFixed(2)}) selected. Press GO.`);draw();
+ };
+ $('markBtns').appendChild(btn);
+});
+function syncRouteBtns(){
+ $('routeSel').value=activeRoute?activeRoute.id:'';
+}
+function setAutoBatch(){
+ const pl=(NAME[$('mode').value]||$('mode').value).replace('*','star').replace(/\s+/g,'');
+ const cond=$('cond').value,ft=$('faultType').value;
+ const parts=activeRoute?[activeRoute.id,activeRoute.tag,pl]:[S.pose?nearMark(MARK_ALL,S.pose[0],S.pose[1])||'start':'start','to',goal?nearMark(MARK_ALL,goal.x,goal.y)||`${goal.x.toFixed(1)}_${goal.y.toFixed(1)}`:'goal',pl];
+ if(!activeRoute&&cond!=='none')parts.push(cond);
+ if(ft!=='none')parts.push(ft);
+ $('batch').value=parts.join('_');
+ try{localStorage.setItem('batch',$('batch').value)}catch(e){}
+ render();
+}
+ROUTES_R1_R8.forEach(rt=>{
+ const opt=document.createElement('option');
+ opt.value=rt.id;opt.textContent=rt.label;
+ $('routeSel').appendChild(opt);
+});
+$('routeSel').onchange=()=>{
+ const id=$('routeSel').value;
+ if(!id){activeRoute=null;viaPt=null;$('routeHint').textContent='';try{localStorage.removeItem('active_route')}catch(ex){}syncGoalUI();draw();return}
+ if(goalLocked){$('routeSel').value=activeRoute?activeRoute.id:'';return say('Unlock Goal first to switch route.',1)}
+ const rt=ROUTES_R1_R8.find(x=>x.id===id);
+ if(!rt)return;
+ activeRoute=rt;pickingVia=false;
+ viaPt=(rt.vx!=null&&rt.vy!=null)?{x:rt.vx,y:rt.vy,label:rt.via||''}:null;
+ goal={x:rt.gx,y:rt.gy,yaw:null};
+ $('cond').value=rt.cond;
+ $('gapCm').value=rt.gap;
+ try{localStorage.setItem('locked_goal',JSON.stringify(goal));localStorage.setItem('gapCm',rt.gap);localStorage.setItem('active_route',rt.id)}catch(ex){}
+ syncGoalUI();setAutoBatch();
+ $('routeHint').textContent=`${rt.id} active: ${rt.note}`;
+ say(`${rt.label} ready. Green = Start (${rt.start})`+(viaPt?`, Orange = Via (${rt.via})`:'')+`, Red = Goal (${rt.goal}).`);
+ draw();
+};
+function nearMark(list,x,y){let best='',dMin=0.6;for(const m of list){const d=Math.hypot(x-m.x,y-m.y);if(d<dMin){dMin=d;best=m.name}}return best}
+try{
+ $('bat').value=localStorage.getItem('bat')||'';
+ $('batch').value=localStorage.getItem('batch')||'';
+ $('gapCm').value=localStorage.getItem('gapCm')||'';
+ const ar=localStorage.getItem('active_route');
+ if(ar){const rt=ROUTES_R1_R8.find(x=>x.id===ar);if(rt){activeRoute=rt;viaPt=(rt.vx!=null&&rt.vy!=null)?{x:rt.vx,y:rt.vy,label:rt.via||''}:null;$('routeSel').value=rt.id;$('routeHint').textContent=`${rt.id} active: ${rt.note}`}}
+ const lg=localStorage.getItem('locked_goal');
+ if(lg){goal=JSON.parse(lg);goalLocked=localStorage.getItem('goal_locked')==='1';syncGoalUI()}
+}catch(e){}
+$('bat').oninput=()=>{try{localStorage.setItem('bat',$('bat').value)}catch(e){}};
+$('mode').onchange=()=>{if(activeRoute)setAutoBatch()};
+$('gapCm').oninput=()=>{try{localStorage.setItem('gapCm',$('gapCm').value)}catch(e){}};
+$('batch').oninput=()=>{try{localStorage.setItem('batch',$('batch').value)}catch(e){}render()};
+$('autoBatch').onclick=setAutoBatch;
+$('faultInBtn').onclick=async()=>{const r=await post('/lab/fault_mark',{action:'inject'});say(r.message,!r.ok)};
+$('faultClrBtn').onclick=async()=>{const r=await post('/lab/fault_mark',{action:'clear'});say(r.message,!r.ok)};
+$('go').onclick=async()=>{if(!goal)return say('Tap a goal on the map first.',1);if(!$('bat').value){$('bat').focus();return say('Type the battery voltage first.',1)}
+ busy=true;$('go').disabled=true;say('Planning…');const gLbl=nearMark(MARK_ALL,goal.x,goal.y);const rc=activeRoute?activeRoute.id:'';const sLbl=activeRoute?activeRoute.start:'';const r=await post('/lab/start',{x:goal.x,y:goal.y,yaw:goal.yaw,vx:viaPt?viaPt.x:null,vy:viaPt?viaPt.y:null,via_label:viaPt?(viaPt.label||''):'',mode:$('mode').value,condition:$('cond').value,gap_cm:$('gapCm').value,fault_type:$('faultType').value,start_label:sLbl,goal_label:gLbl,route_code:rc,battery_v:$('bat').value,batch:$('batch').value.trim()});say(r.message,!r.ok);busy=false;poll()};
+$('home').onclick=async()=>{say('Planning the way back…');const r=await post('/lab/return');say(r.message,!r.ok);poll()};
+$('stop').onclick=async()=>{const r=await post('/lab/stop');say('STOP sent.',0);poll()};
+$('loc').onclick=async()=>{say('Matching laser to map…');const r=await post('/localize');say(r.message,!r.ok)};
+$('locWide').onclick=async()=>{say('Searching whole map…');const r=await post('/localize/wide');say(r.message,!r.ok)};
+$('calImuBtn').onclick=async()=>{
+ if(!confirm('Keep the robot completely still on the floor for 15 seconds while calibrating IMU & yaw drift offsets?'))return;
+ $('calImuBtn').disabled=true;say('Starting 15s IMU calibration…');
+ const r=await post('/lab/calibrate_imu',{seconds:15});
+ say(r.message,!r.ok);poll();
+};
+$('save').onclick=async()=>{const r=await post('/lab/save',{batch:$('batch').value.trim(),tape_err_cm:$('tape').value,tape_yaw_err_deg:$('tapeYaw').value,gap_cm:$('gapCm').value,fault_type:$('faultType').value,cause:$('cause').value,notes:$('note').value});say(r.message,!r.ok);$('tape').value='';$('tapeYaw').value='';$('cause').value='';$('note').value='';poll()};
+$('discard').onclick=async()=>{const r=await post('/lab/discard');say(r.message,!r.ok);poll()};
+$('dlFolder').onclick=()=>{
+ const bName=$('batch').value.trim();
+ const scVal=$('expScope').value;
+ const scope=(scVal==='__all__')?'all':'batch';
+ const batch=(scVal==='__current__')?bName:scVal;
+ const defName=batch&&batch!=='__all__'?batch:(bName||`S1_to_G1_${$('mode').value}`);
+ const folder=prompt('Folder name to create & download (.zip):',defName);
+ if(folder===null)return;
+ const u=`/lab/export.zip?folder=${encodeURIComponent(folder.trim()||defName)}&batch=${encodeURIComponent(batch)}&scope=${encodeURIComponent(scope)}`;
+ location.href=u;
+};
+let pwmInited=false;
+function syncPwm(mt,force){
+ if(!mt)return;
+ $('pwmBadge').textContent=`(${mt.pwm_min}/${mt.pwm_kick}/${mt.pwm_limit})`;
+ if(!pwmInited||force){
+  pwmInited=true;
+  $('pwmLim').value=mt.pwm_limit;$('pwmLimV').textContent=mt.pwm_limit;
+  $('pwmMin').value=mt.pwm_min;$('pwmMinV').textContent=mt.pwm_min;
+  $('pwmKick').value=mt.pwm_kick;$('pwmKickV').textContent=mt.pwm_kick;
+ }
+}
+async function pushPwm(bv){
+ const body={pwm_min:+$('pwmMin').value,pwm_kick:+$('pwmKick').value,pwm_limit:+$('pwmLim').value};
+ if(bv!=null)body.battery_volts=bv;
+ else if($('bat').value&&!isNaN(+$('bat').value))body.battery_volts=+$('bat').value;
+ const r=await post('/lab/motor_tune',body);
+ if(r.motor_tune)syncPwm(r.motor_tune,true);
+ say(r.message,!r.ok);
+}
+function setPwmPreset(v,pmin,pkick,plim){
+ $('pwmMin').value=pmin;$('pwmMinV').textContent=pmin;
+ $('pwmKick').value=pkick;$('pwmKickV').textContent=pkick;
+ $('pwmLim').value=plim;$('pwmLimV').textContent=plim;
+ pushPwm(v);
+}
+$('pwmLim').oninput=()=>$('pwmLimV').textContent=$('pwmLim').value;
+$('pwmMin').oninput=()=>$('pwmMinV').textContent=$('pwmMin').value;
+$('pwmKick').oninput=()=>$('pwmKickV').textContent=$('pwmKick').value;
+$('pwmLim').onchange=()=>pushPwm();
+$('pwmMin').onchange=()=>pushPwm();
+$('pwmKick').onchange=()=>pushPwm();
+$('applyPwmBtn').onclick=()=>pushPwm();
+$('archBtn').onclick=async()=>{
+ const bName=$('batch').value.trim();
+ const scVal=$('expScope').value;
+ const scope=(scVal==='__all__'||!bName)?'all':'batch';
+ const label=scope==='all'?'ALL active trials':`batch "${bName}"`;
+ if(!confirm(`Archive ${label} into ~/paper_data/archives/ and clear them from the active dashboard? (Raw JSONs stay saved.)`))return;
+ const r=await post('/lab/archive',{folder:bName||'archive',batch:bName,scope});
+ say(r.message,!r.ok);poll();
+};
+function f(v,d=1){return v==null||v===''?'–':(+v).toFixed(d)}
+function render(){const D=S.details||{},fz=D.fit,e=$('fit');e.textContent='position '+(fz==null?'?':fz>=0.6?'OK':'LOST')+(fz==null?'':' '+Math.round(fz*100)+'%');e.style.background=fz!=null&&fz>=0.6?'#2f8a3a':'#c0392b';
+ const moving=S.state==='moving',ic=L.imu_cal||{},calOn=!!ic.active;
+ $('calImuBtn').disabled=moving||calOn;
+ $('calImuBtn').textContent=calOn?`Calibrating ${Math.ceil(ic.remaining_s||0)}s…`:'Calibrate IMU (15s)';
+ $('calImuBtn').style.background=calOn?'#d97706':'#0f766e';
+ if(calOn){$('calInfo').textContent=ic.message||'Calibrating IMU… keep robot still';$('msg').textContent=ic.message||'Calibrating IMU…';}
+ else if(ic.offsets){const o=ic.offsets;$('calInfo').textContent=`IMU offset: gz ${o.gz_off_dps>0?'+':''}${o.gz_off_dps} dps · drift ${o.yaw_bias_deg_min>0?'+':''}${o.yaw_bias_deg_min} deg/min (${o.calibrated_at})`;}
+ $('go').disabled=moving||busy||calOn||!!L.pending;$('home').disabled=moving||calOn||!L.home||!!L.pending;$('faultInBtn').disabled=!moving;$('faultClrBtn').disabled=!moving;
+ if(moving)$('msg').textContent=(L.trial?`${L.trial.planner}: `:'')+`driving… ${S.elapsed??''} s`+(D.fb?`, ${D.fb.remaining} m left`:'');
+ const p=L.pending;$('after').style.display=p?'':'none';
+ if(p)$('res').innerHTML=[['Result',`<span class="${p.result=='success'?'good':'bad'}">${p.nav_result}</span>`],['Planner',p.planner+(p.mode=='selector'?' (selector)':'')],['Time',p.seconds+' s'],['Distance',p.driven_m+' m'],['Error (AMCL)',p.amcl_err_cm+' cm'],['Longest stop',p.stall_s+' s']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ $('n').textContent=L.n_rows?`(${L.n_rows})`:'';
+ if(L.motor_tune)syncPwm(L.motor_tune,false);
+ const bCur=$('batch').value.trim();
+ const batches=L.batches||[];
+ const curInfo=bCur?batches.find(x=>x.name===bCur):null;
+ $('batchCount').textContent=bCur?`(${curInfo?curInfo.n:0} in "${bCur}")`:'';
+ const sel=$('expScope'),prev=sel.value;
+ const sig=JSON.stringify(batches)+'|'+bCur+'|'+(L.n_rows||0);
+ if(sel.dataset.sig!==sig){
+  sel.dataset.sig=sig;
+  sel.innerHTML=`<option value="__current__">Current batch (${bCur?`${bCur}: ${curInfo?curInfo.n:0}`:'all'})</option><option value="__all__">All active saved runs (${L.n_rows||0})</option>`+
+   batches.map(b=>`<option value="${b.name}">${b.name} (${b.success}/${b.n} ok)</option>`).join('');
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+ }
+ $('sum').innerHTML=(L.summary||[]).length?'<tr><th>Planner</th><th>runs</th><th>success</th><th>median s</th></tr>'+L.summary.map(s=>`<tr><td>${NAME[s.mode]||s.mode}${s.condition!='none'?' · '+s.condition:''}</td><td>${s.n}</td><td>${s.success}/${s.n}</td><td>${f(s.time)}</td></tr>`).join(''):'<tr><td class="hint">No saved trials yet.</td></tr>';
+ $('rows').innerHTML=(L.rows||[]).map(r=>`<tr><td>${r.time.slice(11,16)}</td><td>${r.batch?`<span title="${r.batch}">${r.batch.slice(0,12)}</span> · `:''}${NAME[r.mode]||r.mode}${r.mode=='selector'?'→'+r.planner:''}</td><td class="${r.result=='success'?'good':'bad'}">${r.result}</td><td>${r.seconds} s</td></tr>`).join('')}
+let fails=0;async function poll(){try{[S,L]=await Promise.all([fetch('/state.json').then(r=>r.json()),fetch('/lab/state.json').then(r=>r.json())]);fails=0;render();draw();if(!$('msg').textContent||$('msg').textContent=='Loading…')say(L.msg)}catch(e){if(++fails>2)say('Robot not answering.',1)}}
+(async()=>{M=await (await fetch('/map.json')).json();crop();buildBase();fit();addEventListener('resize',fit);poll();setInterval(poll,1000)})();
+</script></body></html>

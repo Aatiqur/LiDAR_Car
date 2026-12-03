@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RViz Live SLAM — Autopilot & Manual Control</title>
+<style>
+  :root {
+    --chrome: #2b2f36;
+    --panel: #22262c;
+    --panel2: #1b1e23;
+    --border: #3a404a;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #3b82f6;
+    --go: #10b981;
+    --warn: #f59e0b;
+    --stop: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 13px;
+  }
+  /* RViz Top Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--chrome);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background: #374151;
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+  }
+  .pill.manual { background: rgba(59,130,246,.22); color: #93c5fd; border-color: #3b82f6; }
+  .pill.explore, .pill.goal { background: rgba(16,185,129,.22); color: #6ee7b7; border-color: #10b981; }
+  .pill.bad { background: rgba(220,38,38,.24); color: #fca5a5; border-color: #ef4444; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #323741;
+    color: var(--text);
+    padding: 6px 10px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  button:hover { border-color: #6b7280; background: #3b414c; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.tool-on { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  button.btn-go { background: #047857; border-color: #10b981; color: #fff; }
+  button.btn-blue { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+  button.btn-stop { background: var(--stop); border-color: #f87171; color: #fff; }
+  button.btn-stop:hover { background: #b91c1c; }
+  .toolbar-msg { flex: 1; min-width: 180px; color: var(--muted); font-size: 12px; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* RViz 3-pane Workspace */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 310px;
+  }
+  @media (max-width: 1100px) {
+    .workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+    .displays-pane { display: none; }
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; }
+    .displays-pane { display: none; }
+  }
+
+  .pane {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .pane.right { border-right: none; border-left: 1px solid var(--border); }
+  .pane-hdr {
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    background: var(--chrome);
+    border-bottom: 1px solid var(--border);
+  }
+  .section { padding: 10px; border-bottom: 1px solid var(--border); }
+  .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: .04em; }
+
+  /* RViz Displays Tree */
+  .disp-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .disp-item:hover { background: rgba(255,255,255,.04); }
+  .disp-item label { display: flex; align-items: center; gap: 7px; cursor: pointer; flex: 1; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(255,255,255,.25); }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 8px; color: var(--muted); }
+  .kv span:last-child { color: var(--text); font-family: ui-monospace, monospace; }
+
+  /* Center Viewport */
+  .viewport {
+    position: relative;
+    min-height: 400px;
+    background: #2b2f36;
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .hud-top-left {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(27, 30, 35, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: #d1d5db;
+    pointer-events: none;
+    display: flex;
+    gap: 10px;
+  }
+  .hud-top-right {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+  }
+  .hud-btn {
+    background: rgba(27, 30, 35, 0.85);
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  /* Controls */
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row > * { flex: 1; }
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .dpad button { min-height: 44px; font-size: 14px; }
+  .dpad button.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .slider-row { margin-top: 8px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=text], select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    font: inherit;
+  }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; margin-top: 7px; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  kbd { background: var(--panel2); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+
+  /* RViz Bottom Status Bar */
+  .statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 4px 10px;
+    background: var(--chrome);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .statusbar b { color: var(--text); font-weight: 600; }
+
+  /* Collapsible Serial Monitor & Log Drawer */
+  .drawer {
+    display: flex;
+    flex-direction: column;
+    height: 225px;
+    background: #14171c;
+    border-top: 1px solid var(--border);
+  }
+  .drawer.hidden { display: none; }
+  .drawer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--chrome);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn { padding: 4px 10px; font-size: 12px; }
+  .tab-btn.on { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .drawer-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .topic-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 6px;
+  }
+  .tcard {
+    background: #1b2028;
+    border: 1px solid #2b3340;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .tcard:hover { border-color: #4b5563; }
+  .tcard .th { display: flex; justify-content: space-between; color: #60a5fa; font-weight: 700; margin-bottom: 2px; }
+  .tcard .tv { color: #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .term {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 7px 9px;
+    background: #0b0e13;
+    border: 1px solid #262d38;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #d1d5db;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .log-line-cmd { color: #fbbf24; }
+  .log-line-enc { color: #34d399; }
+  .log-line-odom { color: #60a5fa; }
+  .log-line-imu { color: #c084fc; }
+  .log-line-scan { color: #f87171; }
+  .log-line-map { color: #22d3ee; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="brand">
+    <span>RViz2 SLAM v2.2</span>
+    <span id="modePill" class="pill">IDLE</span>
+    <span id="sensorPill" class="pill bad">NO SENSORS</span>
+  </div>
+  <div class="sep"></div>
+  <button id="toolInteract" class="tool-on" onclick="setTool('interact')">Interact</button>
+  <button id="toolGoal" onclick="setTool('goal')">2D Goal Pose</button>
+  <button class="btn-go" onclick="startExplore()">Auto-Explore</button>
+  <button onclick="resetView()">Reset View</button>
+  <button onclick="centerRobot()">Follow Robot</button>
+  <button id="drawerBtn" class="tool-on" onclick="toggleDrawer()">Logs &amp; Monitor</button>
+  <div class="toolbar-msg" id="statusMsg">Connecting to ROS 2...</div>
+  <button class="btn-stop" onclick="stopAll()">STOP (Space)</button>
+</div>
+
+<div class="workspace">
+  <!-- Left Pane: RViz Displays -->
+  <div class="pane displays-pane">
+    <div class="pane-hdr">Displays</div>
+    <div class="section">
+      <div class="section-title">Global Options</div>
+      <div class="kv"><span>Fixed Frame</span><span id="dispFrame">map</span></div>
+      <div class="kv"><span>Map Size</span><span id="dispSize">—</span></div>
+      <div class="kv"><span>Resolution</span><span id="dispRes">—</span></div>
+      <div style="margin-top:8px">
+        <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px">Viewport Theme</label>
+        <select id="themeSel" onchange="onThemeChange()">
+          <option value="dark">RViz Dark (Blank Free)</option>
+          <option value="light">RViz Classic Light (Blank Free)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Layers</div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="grid" checked> Grid (1.0 m)</label><span class="swatch" style="background:#525866"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="tf" checked> TF Axes</label><span class="swatch" style="background:linear-gradient(135deg,#ef4444 50%,#22c55e 50%)"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="map" checked> Map (/map)</label><span class="swatch" style="background:#9ca3af"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="scan" checked> LaserScan (/scan)</label><span class="swatch" style="background:#ff3b30"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="robot" checked> Robot Footprint</label><span class="swatch" style="background:#10b981"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="path" checked> Planned Path</label><span class="swatch" style="background:#22c55e"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="trail" checked> Odometry Trail</label><span class="swatch" style="background:#38bdf8"></span></div>
+      <div class="disp-item"><label><input type="checkbox" data-layer="frontiers" checked> Frontiers</label><span class="swatch" style="background:#f59e0b"></span></div>
+      <div style="margin-top:8px"><button style="width:100%" onclick="post('/trail/clear')">Clear Trail</button></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Legend</div>
+      <div class="hint" style="margin-top:0">
+        • <b>Free Space:</b> Blank (shows grid)<br>
+        • <b>Unknown:</b> Shaded gray<br>
+        • <b>Walls:</b> Solid contrast lines<br>
+        • <b>Red Dots:</b> Live LiDAR scan<br>
+        • <b>Red/Green Axes:</b> +X fwd / +Y left
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Pane: RViz Viewport -->
+  <div class="viewport" id="cbox">
+    <canvas id="cv"></canvas>
+    <div class="hud-top-left">
+      <span id="hudTool">Tool: Interact (Click also sets Goal)</span>
+      <span>|</span>
+      <span id="hudZoom">100 px/m</span>
+    </div>
+    <div class="hud-top-right">
+      <button class="hud-btn" onclick="zoomBy(1.25)">+</button>
+      <button class="hud-btn" onclick="zoomBy(0.8)">−</button>
+      <button class="hud-btn" onclick="resetView()">Fit</button>
+    </div>
+  </div>
+
+  <!-- Right Pane: Autopilot, Manual & Save -->
+  <div class="pane right">
+    <div class="pane-hdr">Robot Control</div>
+
+    <div class="section">
+      <div class="section-title">Autopilot</div>
+      <div class="row">
+        <button class="btn-go" onclick="startExplore()">Auto-Explore</button>
+        <button class="btn-blue" id="goBtn" onclick="goGoal()" disabled>Go to Goal</button>
+      </div>
+      <div style="margin-top:6px">
+        <button class="btn-stop" style="width:100%;padding:9px" onclick="stopAll()">EMERGENCY STOP</button>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="directGo" checked> Click map sends Autopilot directly
+      </label>
+      <div class="slider-row">
+        <label><span>Autopilot Speed</span><span id="autoV">0.16 m/s</span></label>
+        <input type="range" id="autoSpeed" min="0.08" max="0.24" step="0.01" value="0.16">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Obstacle Range &amp; Avoidance</div>
+      <div class="slider-row" style="margin-top:0">
+        <label><span>Obstacle Stop Range</span><span id="obsRangeV">14 cm (0.14 m)</span></label>
+        <input type="range" id="obsRange" min="0.05" max="0.50" step="0.01" value="0.14">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="tab-btn" onclick="setObsRange(0.10)">Door (10 cm)</button>
+        <button class="tab-btn" onclick="setObsRange(0.14)">Balanced (14 cm)</button>
+        <button class="tab-btn" onclick="setObsRange(0.25)">Safe (25 cm)</button>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="guardChk" checked> <span id="guardLbl">Front obstacle guard (&lt; 0.14 m)</span>
+      </label>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Manual Control</div>
+      <div class="dpad">
+        <button data-dir="fl">↖</button>
+        <button data-dir="f">▲ Fwd</button>
+        <button data-dir="fr">↗</button>
+        <button data-dir="l">◀ Left</button>
+        <button onclick="stopAll()" style="color:#f87171">■ Stop</button>
+        <button data-dir="r">Right ▶</button>
+        <div></div>
+        <button data-dir="b">▼ Back</button>
+        <div></div>
+      </div>
+      <div class="slider-row">
+        <label><span>Linear Speed</span><span id="linV">0.15 m/s</span></label>
+        <input type="range" id="linSpd" min="0.08" max="0.25" step="0.01" value="0.15">
+      </div>
+      <div class="slider-row">
+        <label><span>Angular Speed</span><span id="angV">1.0 rad/s</span></label>
+        <input type="range" id="angSpd" min="0.4" max="1.5" step="0.1" value="1.0">
+      </div>
+      <div class="hint">
+        Hold button or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows. <kbd>Space</kbd> stops.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Motor PWM Tuning (Live)</div>
+      <div class="row" style="margin-bottom:6px">
+        <button class="tab-btn" onclick="applyPreset(8.4, 70, 112, 120)">8.4V (120)</button>
+        <button class="tab-btn" onclick="applyPreset(8.4, 150, 200, 255)">Max (255)</button>
+        <button class="tab-btn" onclick="applyPreset(14.0, 42, 67, 72)">14.0V (72)</button>
+      </div>
+      <div class="slider-row">
+        <label><span>Min Run PWM</span><span id="pwmMinV">42</span></label>
+        <input type="range" id="pwmMin" min="10" max="255" step="1" value="42">
+      </div>
+      <div class="slider-row">
+        <label><span>Start Kick PWM</span><span id="pwmKickV">67</span></label>
+        <input type="range" id="pwmKick" min="10" max="255" step="1" value="67">
+      </div>
+      <div class="slider-row">
+        <label><span>Max Limit PWM</span><span id="pwmLimV">72</span></label>
+        <input type="range" id="pwmLim" min="20" max="255" step="1" value="72">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn-blue" onclick="applyPwm()">Apply PWM</button>
+      </div>
+      <div class="hint" id="pwmActive">Active: min=42, kick=67, limit=72 (max 255)</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Save Room Map</div>
+      <div class="row">
+        <input type="text" id="mapName" value="room_map" placeholder="room_map">
+        <button class="btn-blue" style="flex:0 0 auto" onclick="saveMap()">Save</button>
+      </div>
+      <div style="margin-top:6px">
+        <button style="width:100%;background:#7c2d12;border-color:#f97316;color:#fff" onclick="clearMap()">Clear Whole Map</button>
+      </div>
+      <div class="hint" id="savedList">Saved: —</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Clearances &amp; System</div>
+      <div class="kv"><span>Front / Back</span><span id="kvFB">—</span></div>
+      <div class="kv"><span>Left / Right</span><span id="kvLR">—</span></div>
+      <div class="kv"><span>Cmd (v, w)</span><span id="kvCmd">—</span></div>
+      <div class="kv"><span>Pi Temp / Load</span><span id="kvSys">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Real-time Serial Monitor & Log File Viewer Drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-bar">
+    <button id="tabMonitor" class="tab-btn on" onclick="switchTab('monitor')">Topic Serial Monitor</button>
+    <button id="tabLogs" class="tab-btn" onclick="switchTab('logs')">Log Files</button>
+    <div class="sep"></div>
+
+    <div id="monControls" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <select id="topicFilter" style="width:auto;padding:3px 7px;font-size:12px" onchange="onTopicFilter()">
+        <option value="all">All Topics</option>
+        <option value="/cmd_vel">/cmd_vel</option>
+        <option value="/encoder">/encoder</option>
+        <option value="/odom">/odom</option>
+        <option value="/imu">/imu</option>
+        <option value="/scan">/scan</option>
+        <option value="/map">/map</option>
+      </select>
+      <button class="tab-btn" onclick="clearMonitor()">Clear</button>
+    </div>
+
+    <div id="logControls" style="display:none;align-items:center;gap:6px;flex-wrap:wrap">
+      <select id="logSelect" style="width:auto;padding:3px 7px;font-size:12px" onchange="fetchLogsNow()">
+        <option value="bridge">bridge.log (ESP32 MOTOR)</option>
+        <option value="slam">slam_live.log (slam_toolbox)</option>
+        <option value="lidar">lidar.log (rplidar)</option>
+        <option value="web">slam_web.log (web server)</option>
+        <option value="odomtf">odomtf.log</option>
+        <option value="lasertf">lasertf.log</option>
+      </select>
+      <button class="tab-btn" onclick="fetchLogsNow()">Refresh</button>
+      <span id="logMeta" style="font-size:11px;color:var(--muted)"></span>
+    </div>
+
+    <div style="flex:1"></div>
+    <button id="pauseBtn" class="tab-btn" onclick="togglePause()">Pause</button>
+    <label class="chk" style="margin:0"><input type="checkbox" id="autoScrollChk" checked> Auto-scroll</label>
+    <button class="tab-btn" onclick="toggleDrawer()">Hide</button>
+  </div>
+
+  <div class="drawer-body" id="monPane">
+    <div class="topic-strip" id="topicStrip"></div>
+    <div class="term" id="monTerm">Waiting for ROS 2 topic data...</div>
+  </div>
+
+  <div class="drawer-body" id="logPane" style="display:none">
+    <pre class="term" id="logTerm">Loading log file...</pre>
+  </div>
+</div>
+
+<div class="statusbar">
+  <span>Cursor: <b id="sbCursor">0.00, 0.00 m</b></span>
+  <span>Pose: <b id="sbPose">—</b></span>
+  <span>Vel: <b id="sbVel">0.00 m/s, 0.00 rad/s</b></span>
+  <span>Scan: <b id="sbScan">0 Hz</b></span>
+  <span>Odom: <b id="sbOdom">0 Hz</b></span>
+  <span>Travel: <b id="sbTravel">0.00 m</b></span>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const cbox = $('cbox');
+
+let S = null;
+let M = null;
+let mapImg = null;
+let mapVer = -1;
+let clickedGoal = null;
+let followRobot = false;
+let currentTool = 'interact';
+let theme = 'dark';
+
+const layers = {
+  grid: true, tf: true, map: true, scan: true,
+  robot: true, path: true, trail: true, frontiers: true
+};
+
+document.querySelectorAll('input[data-layer]').forEach(cb => {
+  cb.onchange = () => { layers[cb.dataset.layer] = cb.checked; draw(); };
+});
+
+let cam = { cx: 0, cy: 0, ppm: 100, inited: false };
+
+function setTool(t) {
+  currentTool = t;
+  $('toolInteract').className = t === 'interact' ? 'tool-on' : '';
+  $('toolGoal').className = t === 'goal' ? 'tool-on' : '';
+  cv.style.cursor = t === 'goal' ? 'crosshair' : 'grab';
+  $('hudTool').textContent = t === 'goal'
+    ? 'Tool: 2D Goal Pose (Click map to set goal)'
+    : 'Tool: Interact (Drag=Pan, Wheel=Zoom, Click=Goal)';
+}
+
+function onThemeChange() {
+  theme = $('themeSel').value;
+  if (M && M.available) buildMapCanvas(M);
+  draw();
+}
+
+async function post(url, data = {}) {
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, message: String(e) };
+  }
+}
+
+function stopAll() {
+  followRobot = false;
+  activeDir = null;
+  clearDriveTimer();
+  post('/stop');
+}
+
+function startExplore() {
+  activeDir = null;
+  clearDriveTimer();
+  post('/autopilot/explore');
+}
+
+function goGoal() {
+  if (!clickedGoal) return;
+  post('/autopilot/goal', clickedGoal);
+}
+
+async function saveMap() {
+  const name = $('mapName').value.trim();
+  const r = await post('/map/save', { name });
+  $('statusMsg').textContent = r.message || (r.ok ? 'Saved' : 'Save failed');
+}
+
+async function clearMap() {
+  activeDir = null;
+  clearDriveTimer();
+  M = null;
+  mapImg = null;
+  mapVer = 0;
+  clickedGoal = null;
+  $('goBtn').disabled = true;
+  draw();
+  const r = await post('/map/clear');
+  $('statusMsg').textContent = r.message || (r.ok ? 'Map cleared' : 'Clear failed');
+  draw();
+}
+
+function zoomBy(factor) {
+  cam.ppm = Math.max(15, Math.min(450, cam.ppm * factor));
+  $('hudZoom').textContent = `${Math.round(cam.ppm)} px/m`;
+  draw();
+}
+
+function centerRobot() {
+  followRobot = !followRobot;
+  if (followRobot && S && S.pose) {
+    cam.cx = S.pose[0];
+    cam.cy = S.pose[1];
+    draw();
+  }
+}
+
+function resetView() {
+  followRobot = false;
+  if (M && M.available) {
+    const wMeters = M.w * M.res, hMeters = M.h * M.res;
+    cam.cx = M.ox + wMeters / 2;
+    cam.cy = M.oy + hMeters / 2;
+    cam.ppm = Math.max(25, Math.min(cv.width / Math.max(wMeters, 2), cv.height / Math.max(hMeters, 2)) * 0.85);
+  } else if (S && S.pose) {
+    cam.cx = S.pose[0];
+    cam.cy = S.pose[1];
+    cam.ppm = 100;
+  } else {
+    cam.cx = 0; cam.cy = 0; cam.ppm = 100;
+  }
+  cam.inited = true;
+  $('hudZoom').textContent = `${Math.round(cam.ppm)} px/m`;
+  draw();
+}
+
+function w2s(wx, wy) {
+  return [
+    cv.width / 2 + (wx - cam.cx) * cam.ppm,
+    cv.height / 2 - (wy - cam.cy) * cam.ppm
+  ];
+}
+function s2w(sx, sy) {
+  return [
+    cam.cx + (sx - cv.width / 2) / cam.ppm,
+    cam.cy - (sy - cv.height / 2) / cam.ppm
+  ];
+}
+
+function buildMapCanvas(mapData) {
+  const off = document.createElement('canvas');
+  off.width = mapData.w;
+  off.height = mapData.h;
+  const octx = off.getContext('2d');
+  const img = octx.createImageData(mapData.w, mapData.h);
+  const raw = atob(mapData.data_b64);
+  const d = img.data;
+  const w = mapData.w, h = mapData.h;
+  const isLight = theme === 'light';
+  for (let gy = 0; gy < h; gy++) {
+    const srcRow = (h - 1 - gy) * w;
+    const dstRow = gy * w * 4;
+    for (let gx = 0; gx < w; gx++) {
+      const c = raw.charCodeAt(srcRow + gx);
+      const p = dstRow + gx * 4;
+      if (c === 0) {
+        // FREE SPACE = COMPLETELY BLANK (transparent so RViz viewport & grid show cleanly)
+        d[p] = 0; d[p+1] = 0; d[p+2] = 0; d[p+3] = 0;
+      } else if (c === 1) {
+        // OCCUPIED WALLS
+        if (isLight) {
+          d[p] = 15; d[p+1] = 23; d[p+2] = 42; d[p+3] = 255;
+        } else {
+          d[p] = 248; d[p+1] = 250; d[p+2] = 252; d[p+3] = 255;
+        }
+      } else {
+        // UNKNOWN SPACE
+        if (isLight) {
+          d[p] = 112; d[p+1] = 128; d[p+2] = 144; d[p+3] = 135;
+        } else {
+          d[p] = 68; d[p+1] = 75; d[p+2] = 88; d[p+3] = 150;
+        }
+      }
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  mapImg = off;
+}
+
+function resizeCanvas() {
+  const r = cbox.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const nw = Math.max(300, Math.round(r.width * dpr));
+  const nh = Math.max(300, Math.round(r.height * dpr));
+  if (cv.width !== nw || cv.height !== nh) {
+    cv.width = nw; cv.height = nh;
+    if (!cam.inited) resetView();
+  }
+}
+
+function drawAxes(wx, wy, yaw, lenMeters = 0.25) {
+  const [sx, sy] = w2s(wx, wy);
+  const len = lenMeters * cam.ppm;
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(-yaw);
+  // X axis (Red - Forward)
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke();
+  // Y axis (Green - Left)
+  ctx.strokeStyle = '#22c55e';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -len); ctx.stroke();
+  ctx.restore();
+}
+
+function draw() {
+  resizeCanvas();
+  const isLight = theme === 'light';
+  ctx.fillStyle = isLight ? '#f3f4f6' : '#2b2f36';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  // 1. Map Layer (unknown shaded, free = BLANK/transparent, walls = high contrast)
+  if (layers.map && M && M.available && mapImg) {
+    const [left, top] = w2s(M.ox, M.oy + M.h * M.res);
+    const wPx = M.w * M.res * cam.ppm;
+    const hPx = M.h * M.res * cam.ppm;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(mapImg, left, top, wPx, hPx);
+    ctx.restore();
+  }
+
+  // 2. RViz Grid (1m lines, visible across blank free space!)
+  if (layers.grid) {
+    const [x0, y1] = s2w(0, 0);
+    const [x1, y0] = s2w(cv.width, cv.height);
+    ctx.strokeStyle = isLight ? 'rgba(100,116,139,0.28)' : 'rgba(203,213,225,0.14)';
+    ctx.lineWidth = 1;
+    for (let gx = Math.floor(x0); gx <= Math.ceil(x1); gx++) {
+      const [sx] = w2s(gx, 0);
+      ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, cv.height); ctx.stroke();
+    }
+    for (let gy = Math.floor(y0); gy <= Math.ceil(y1); gy++) {
+      const [, sy] = w2s(0, gy);
+      ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(cv.width, sy); ctx.stroke();
+    }
+  }
+
+  // 3. Map Origin TF Axes at (0,0)
+  if (layers.tf) {
+    drawAxes(0, 0, 0, 0.30);
+  }
+
+  if (!S) return;
+
+  // 4. Frontiers
+  if (layers.frontiers && S.frontiers && S.frontiers.length) {
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.75)';
+    for (const f of S.frontiers) {
+      const [sx, sy] = w2s(f[0], f[1]);
+      ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // 5. Odometry Trail
+  if (layers.trail && S.trail && S.trail.length > 1) {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    S.trail.forEach((p, i) => {
+      const [sx, sy] = w2s(p[0], p[1]);
+      i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
+    });
+    ctx.stroke();
+  }
+
+  // 6. Planned Path (RViz green)
+  if (layers.path && S.plan && S.plan.length > 1) {
+    ctx.save();
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    S.plan.forEach((p, i) => {
+      const [sx, sy] = w2s(p[0], p[1]);
+      i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 7. 2D Nav Goal Marker
+  const g = S.goal || clickedGoal;
+  if (g) {
+    const [gx, gy] = w2s(g.x, g.y);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(gx, gy, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(gx, gy, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 8. LaserScan points (classic RViz red)
+  if (layers.scan && S.scan && S.scan.length) {
+    ctx.fillStyle = '#ff3b30';
+    for (const p of S.scan) {
+      const [sx, sy] = w2s(p[0], p[1]);
+      ctx.fillRect(sx - 2, sy - 2, 4, 4);
+    }
+  }
+
+  // 9. Robot Footprint + base_link TF axes
+  if (S.pose) {
+    const [rx, ry, ryaw] = S.pose;
+    if (layers.robot) {
+      const [sx, sy] = w2s(rx, ry);
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(-ryaw);
+      const f = 0.235 * cam.ppm, b = -0.04 * cam.ppm, hw = 0.135 * cam.ppm;
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(f, -hw);
+      ctx.lineTo(f, hw);
+      ctx.lineTo(b, hw);
+      ctx.lineTo(b, -hw);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (layers.tf) {
+      drawAxes(rx, ry, ryaw, 0.22);
+    }
+  }
+}
+
+// Mouse / touch pan & zoom & click-to-goal + live cursor coords
+let drag = null;
+cv.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, y: e.clientY, cx: cam.cx, cy: cam.cy, moved: false };
+});
+cv.addEventListener('pointermove', e => {
+  const rect = cv.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const sx = (e.clientX - rect.left) * dpr;
+  const sy = (e.clientY - rect.top) * dpr;
+  const [wx, wy] = s2w(sx, sy);
+  $('sbCursor').textContent = `${wx.toFixed(2)}, ${wy.toFixed(2)} m`;
+
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) * dpr;
+  const dy = (e.clientY - drag.y) * dpr;
+  if (Math.hypot(dx, dy) > 6) drag.moved = true;
+  if (drag.moved) {
+    followRobot = false;
+    cam.cx = drag.cx - dx / cam.ppm;
+    cam.cy = drag.cy + dy / cam.ppm;
+    draw();
+  }
+});
+cv.addEventListener('pointerup', async e => {
+  if (!drag) return;
+  const wasMoved = drag.moved;
+  drag = null;
+  if (wasMoved) return;
+  const rect = cv.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const sx = (e.clientX - rect.left) * dpr;
+  const sy = (e.clientY - rect.top) * dpr;
+  const [wx, wy] = s2w(sx, sy);
+  clickedGoal = { x: +wx.toFixed(3), y: +wy.toFixed(3) };
+  $('goBtn').disabled = false;
+  if ($('directGo').checked || currentTool === 'goal') {
+    await post('/autopilot/goal', clickedGoal);
+  } else {
+    await post('/plan', clickedGoal);
+  }
+  draw();
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  zoomBy(factor);
+}, { passive: false });
+
+// Manual driving with pointer capture (no accidental pointerleave stops)
+let activeDir = null;
+let driveTimer = null;
+
+function dirToVel(dir) {
+  const v = +$('linSpd').value;
+  const w = +$('angSpd').value;
+  switch (dir) {
+    case 'f':  return [v, 0];
+    case 'b':  return [-Math.min(v, 0.18), 0];
+    case 'l':  return [0, w];
+    case 'r':  return [0, -w];
+    case 'fl': return [v * 0.85, w * 0.65];
+    case 'fr': return [v * 0.85, -w * 0.65];
+    default:   return [0, 0];
+  }
+}
+
+function clearDriveTimer() {
+  if (driveTimer) { clearInterval(driveTimer); driveTimer = null; }
+  document.querySelectorAll('.dpad button[data-dir]').forEach(b => b.classList.remove('active'));
+}
+
+function startDrive(dir) {
+  if (activeDir === dir && driveTimer) return;
+  clearDriveTimer();
+  activeDir = dir;
+  const btn = document.querySelector(`.dpad button[data-dir="${dir}"]`);
+  if (btn) btn.classList.add('active');
+  const send = () => {
+    const [lin, ang] = dirToVel(dir);
+    post('/drive', { lin, ang });
+  };
+  send();
+  driveTimer = setInterval(send, 120);
+}
+
+function endDrive() {
+  if (!activeDir && !driveTimer) return;
+  activeDir = null;
+  clearDriveTimer();
+  post('/stop');
+}
+
+document.querySelectorAll('.dpad button[data-dir]').forEach(btn => {
+  const dir = btn.dataset.dir;
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+    startDrive(dir);
+  });
+  btn.addEventListener('pointerup', e => {
+    try { btn.releasePointerCapture(e.pointerId); } catch (_) {}
+    endDrive();
+  });
+  btn.addEventListener('pointercancel', endDrive);
+});
+
+const KEY_MAP = { w: 'f', arrowup: 'f', s: 'b', arrowdown: 'b', a: 'l', arrowleft: 'l', d: 'r', arrowright: 'r' };
+window.addEventListener('keydown', e => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if (e.code === 'Space' || e.key === 'x' || e.key === 'X') {
+    e.preventDefault();
+    stopAll();
+    return;
+  }
+  const dir = KEY_MAP[e.key.toLowerCase()];
+  if (dir && !e.repeat) {
+    e.preventDefault();
+    startDrive(dir);
+  }
+});
+window.addEventListener('keyup', e => {
+  const dir = KEY_MAP[e.key.toLowerCase()];
+  if (dir && activeDir === dir) endDrive();
+});
+
+$('linSpd').oninput = () => $('linV').textContent = (+$('linSpd').value).toFixed(2) + ' m/s';
+$('angSpd').oninput = () => $('angV').textContent = (+$('angSpd').value).toFixed(1) + ' rad/s';
+$('autoSpeed').oninput = () => {
+  const v = +$('autoSpeed').value;
+  $('autoV').textContent = v.toFixed(2) + ' m/s';
+  post('/settings', { auto_speed: v });
+};
+function renderObsRange(v) {
+  const cm = Math.round(v * 100);
+  $('obsRange').value = v.toFixed(2);
+  $('obsRangeV').textContent = `${cm} cm (${v.toFixed(2)} m)`;
+  $('guardLbl').textContent = `Front obstacle guard (< ${v.toFixed(2)} m)`;
+}
+function setObsRange(v) {
+  renderObsRange(v);
+  post('/settings', { obstacle_range: +v.toFixed(2) });
+}
+$('obsRange').oninput = () => setObsRange(+$('obsRange').value);
+$('guardChk').onchange = () => post('/settings', { guard: $('guardChk').checked });
+
+let settingsInited = false;
+let pwmInited = false;
+$('pwmMin').oninput = () => $('pwmMinV').textContent = $('pwmMin').value;
+$('pwmKick').oninput = () => $('pwmKickV').textContent = $('pwmKick').value;
+$('pwmLim').oninput = () => $('pwmLimV').textContent = $('pwmLim').value;
+
+async function applyPwm() {
+  const payload = {
+    pwm_min: +$('pwmMin').value,
+    pwm_kick: +$('pwmKick').value,
+    pwm_limit: +$('pwmLim').value
+  };
+  const r = await post('/motor/tune', payload);
+  if (r.motor_tune) syncPwmUI(r.motor_tune, true);
+  if (r.message) $('statusMsg').textContent = r.message;
+}
+
+async function applyPreset(v, pmin, pkick, plim) {
+  const r = await post('/motor/tune', { battery_volts: v, pwm_min: pmin, pwm_kick: pkick, pwm_limit: plim });
+  if (r.motor_tune) syncPwmUI(r.motor_tune, true);
+  if (r.message) $('statusMsg').textContent = r.message;
+}
+
+function syncPwmUI(mt, forceSliders = false) {
+  if (!mt) return;
+  $('pwmActive').textContent = `Active: min=${mt.pwm_min}, kick=${mt.pwm_kick}, limit=${mt.pwm_limit} (V=${mt.battery_volts})`;
+  if (!pwmInited || forceSliders) {
+    pwmInited = true;
+    $('pwmMin').value = mt.pwm_min; $('pwmMinV').textContent = mt.pwm_min;
+    $('pwmKick').value = mt.pwm_kick; $('pwmKickV').textContent = mt.pwm_kick;
+    $('pwmLim').value = mt.pwm_limit; $('pwmLimV').textContent = mt.pwm_limit;
+  }
+}
+
+async function pollState() {
+  try {
+    const r = await fetch('/state.json');
+    S = await r.json();
+    const mp = $('modePill');
+    mp.textContent = S.mode.toUpperCase();
+    mp.className = 'pill ' + S.mode;
+    const sp = $('sensorPill');
+    sp.textContent = S.sensors_ok ? 'SENSORS OK' : 'NO SENSORS';
+    sp.className = 'pill ' + (S.sensors_ok ? 'explore' : 'bad');
+    $('statusMsg').textContent = S.message || '';
+
+    const d = S.details || {};
+    const cl = d.clearances || {};
+    const fmt = v => v == null ? '—' : v.toFixed(2) + 'm';
+
+    $('dispFrame').textContent = S.pose_frame || '—';
+    $('dispSize').textContent = S.map_meta && S.map_meta.available ? `${S.map_meta.w}×${S.map_meta.h}` : '—';
+    $('dispRes').textContent = S.map_meta && S.map_meta.available ? `${S.map_meta.res.toFixed(2)} m` : '—';
+
+    $('kvFB').textContent = `${fmt(cl.front)} / ${fmt(cl.back)}`;
+    $('kvLR').textContent = `${fmt(cl.left)} / ${fmt(cl.right)}`;
+    $('kvCmd').textContent = d.cmd ? `${d.cmd[0].toFixed(2)}, ${d.cmd[1].toFixed(2)}` : '—';
+    $('kvSys').textContent = `${d.temp ?? '?'}°C / ${d.load ?? '?'}`;
+
+    $('sbPose').textContent = S.pose ? `${S.pose[0].toFixed(2)}, ${S.pose[1].toFixed(2)}, ${(S.pose[2]*57.3).toFixed(0)}°` : '—';
+    $('sbVel').textContent = `${(d.v ?? 0).toFixed(2)} m/s, ${(d.w ?? 0).toFixed(2)} rad/s`;
+    $('sbScan').textContent = `${d.scan_hz ?? 0} Hz`;
+    $('sbOdom').textContent = `${d.odom_hz ?? 0} Hz`;
+    $('sbTravel').textContent = `${d.travel ?? 0} m`;
+    $('savedList').textContent = 'Saved: ' + (d.saved_maps && d.saved_maps.length ? d.saved_maps.join(', ') : 'none');
+    if (d.motor_tune) syncPwmUI(d.motor_tune, false);
+    if (!settingsInited && d.obstacle_range != null) {
+      settingsInited = true;
+      renderObsRange(+d.obstacle_range);
+      if (d.auto_speed != null) {
+        $('autoSpeed').value = d.auto_speed;
+        $('autoV').textContent = (+d.auto_speed).toFixed(2) + ' m/s';
+      }
+      if (d.guard != null) $('guardChk').checked = !!d.guard;
+    }
+
+    if (followRobot && S.pose) {
+      cam.cx = S.pose[0];
+      cam.cy = S.pose[1];
+    }
+
+    if (!S.map_meta || !S.map_meta.available) {
+      M = null;
+      mapImg = null;
+      mapVer = 0;
+    } else if (S.map_meta.version !== mapVer) {
+      const mr = await fetch('/map.json');
+      const md = await mr.json();
+      if (md.available) {
+        M = md;
+        mapVer = md.version;
+        buildMapCanvas(md);
+        if (!cam.inited) resetView();
+      }
+    }
+    draw();
+  } catch (_) {}
+  setTimeout(pollState, 160);
+}
+
+window.addEventListener('resize', draw);
+setTool('interact');
+resizeCanvas();
+pollState();
+
+// Real-time Topic Serial Monitor & Log File Viewer
+let drawerOpen = true;
+let activeTab = 'monitor';
+let monPaused = false;
+let monSeq = 0;
+let monLines = [];
+
+function toggleDrawer() {
+  drawerOpen = !drawerOpen;
+  $('drawer').classList.toggle('hidden', !drawerOpen);
+  $('drawerBtn').className = drawerOpen ? 'tool-on' : '';
+  setTimeout(draw, 30);
+}
+
+function switchTab(t) {
+  activeTab = t;
+  $('tabMonitor').className = 'tab-btn' + (t === 'monitor' ? ' on' : '');
+  $('tabLogs').className = 'tab-btn' + (t === 'logs' ? ' on' : '');
+  $('monPane').style.display = t === 'monitor' ? 'flex' : 'none';
+  $('logPane').style.display = t === 'logs' ? 'flex' : 'none';
+  $('monControls').style.display = t === 'monitor' ? 'flex' : 'none';
+  $('logControls').style.display = t === 'logs' ? 'flex' : 'none';
+  if (t === 'logs') fetchLogsNow();
+}
+
+function togglePause() {
+  monPaused = !monPaused;
+  $('pauseBtn').textContent = monPaused ? 'Resume' : 'Pause';
+  $('pauseBtn').className = 'tab-btn' + (monPaused ? ' on' : '');
+}
+
+function clearMonitor() {
+  monLines = [];
+  $('monTerm').innerHTML = '';
+}
+
+function onTopicFilter() {
+  renderMonitorFeed();
+}
+
+function topicClass(t) {
+  if (t === '/cmd_vel') return 'log-line-cmd';
+  if (t === '/encoder') return 'log-line-enc';
+  if (t === '/odom') return 'log-line-odom';
+  if (t === '/imu') return 'log-line-imu';
+  if (t === '/scan') return 'log-line-scan';
+  if (t === '/map') return 'log-line-map';
+  return '';
+}
+
+function renderTopicCards(topics) {
+  const order = ['/cmd_vel', '/encoder', '/odom', '/imu', '/scan', '/map'];
+  const strip = $('topicStrip');
+  strip.innerHTML = '';
+  for (const t of order) {
+    const info = topics[t];
+    const card = document.createElement('div');
+    card.className = 'tcard';
+    card.onclick = () => { $('topicFilter').value = t; renderMonitorFeed(); };
+    const hdr = document.createElement('div');
+    hdr.className = 'th';
+    hdr.innerHTML = `<span>${t}</span><span>${info ? '#' + info.count : 'idle'}</span>`;
+    const val = document.createElement('div');
+    val.className = 'tv';
+    val.textContent = info ? info.summary : 'waiting...';
+    card.appendChild(hdr);
+    card.appendChild(val);
+    strip.appendChild(card);
+  }
+}
+
+function renderMonitorFeed() {
+  const f = $('topicFilter').value;
+  const term = $('monTerm');
+  const filtered = f === 'all' ? monLines : monLines.filter(ev => ev.topic === f);
+  term.innerHTML = '';
+  for (const ev of filtered.slice(-140)) {
+    const row = document.createElement('div');
+    row.className = topicClass(ev.topic);
+    row.textContent = `[${ev.ts}] ${ev.topic.padEnd(8, ' ')} -> ${ev.text}`;
+    term.appendChild(row);
+  }
+  if ($('autoScrollChk').checked) term.scrollTop = term.scrollHeight;
+}
+
+async function fetchLogsNow() {
+  try {
+    const fkey = $('logSelect').value;
+    const r = await fetch(`/logs.json?file=${encodeURIComponent(fkey)}&lines=140`);
+    const d = await r.json();
+    const el = $('logTerm');
+    el.textContent = d.text || '(empty)';
+    $('logMeta').textContent = d.ok ? `${d.lines} lines (${d.size ?? 0} B)` : 'error';
+    if ($('autoScrollChk').checked) el.scrollTop = el.scrollHeight;
+  } catch (_) {}
+}
+
+async function pollDrawer() {
+  if (drawerOpen && !monPaused) {
+    if (activeTab === 'monitor') {
+      try {
+        const r = await fetch(`/monitor.json?since=${monSeq}`);
+        const d = await r.json();
+        if (d.topics) renderTopicCards(d.topics);
+        if (d.events && d.events.length) {
+          monSeq = d.seq;
+          for (const ev of d.events) monLines.push(ev);
+          if (monLines.length > 220) monLines = monLines.slice(-220);
+          renderMonitorFeed();
+        }
+      } catch (_) {}
+    } else {
+      await fetchLogsNow();
+    }
+  }
+  setTimeout(pollDrawer, 350);
+}
+pollDrawer();
+</script>
+</body>
+</html>
