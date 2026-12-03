@@ -19,7 +19,7 @@ from std_msgs.msg import Int64MultiArray, String
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformListener
 
-MAP_YAML = os.path.expanduser(os.environ.get('ROBOT_MAP', '~/maps/final_map_v2.yaml'))
+MAP_YAML = os.path.expanduser(os.environ.get('ROBOT_MAP', '~/maps/room_map_s308.yaml'))
 CSV_PATH = os.path.expanduser('~/claude_logs/web_runs.csv')
 PORT = int(os.environ.get('ROBOT_WEB_PORT', '8080'))
 TIME_LIMIT = 120.0
