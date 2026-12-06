@@ -40,7 +40,7 @@ public:
     dec("max_iterations", rclcpp::ParameterValue(30000));
     dec("max_cost", rclcpp::ParameterValue(240));
     dec("shortcut_iterations", rclcpp::ParameterValue(200));
-    dec("reuse_path", rclcpp::ParameterValue(true));
+    dec("reuse_path", rclcpp::ParameterValue(false));
     dec("start_escape_radius", rclcpp::ParameterValue(0.25));
     dec("seed", rclcpp::ParameterValue(0));
     dec("star", rclcpp::ParameterValue(false));
@@ -207,7 +207,7 @@ private:
   }
   std::string name_, frame_; rclcpp::Logger logger_{rclcpp::get_logger("RRTPlanner")}; rclcpp::Clock::SharedPtr clock_;
   nav2_costmap_2d::Costmap2D * costmap_{nullptr};
-  double step_{0.15}, bias_{0.1}, tol_{0.1}, escape_{0.25}; int max_iter_{30000}, max_cost_{240}, shortcuts_{200}; bool reuse_{true};
+  double step_{0.15}, bias_{0.1}, tol_{0.1}, escape_{0.25}; int max_iter_{30000}, max_cost_{240}, shortcuts_{200}; bool reuse_{false};
   double gx_{0.0}, gy_{0.0}, rewire_{0.4}, max_ms_{300.0}; bool star_{false}; int star_iter_{1500};
   std::mt19937 rng_; std::vector<std::array<double, 2>> last_; std::array<double, 2> lastg_{{0, 0}};
 };

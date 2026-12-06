@@ -10,7 +10,7 @@
 
 Low-cost differential-drive mobile robots can compute collision-free global paths in milliseconds in ROS 2 Nav2, yet frequently stall, oscillate, trigger excessive recovery behaviors, or lose localization when executing those plans in narrow indoor spaces. Rather than evaluating algorithms only in simulation, this project builds a real-robot testbed and an **interpretable online execution-risk-aware planner selection & localization-recovery framework**.
 
-### Specific Research Aims (`finalll.pdf`)
+### Specific Research Aims (`docs/finalll.pdf`)
 
 1. **Aim (i) — Real-Robot Multi-Planner Benchmark:** Measure `A*` (`GridBased`), `Dijkstra`, `Theta*`, `Hybrid A*` (`SmacPlannerHybrid`), `RRT`, and `RRT*` under identical Nav2 conditions on a constrained low-cost differential-drive robot (`room_map_s308`, `~45 cm` gaps for a `27 × 27 cm` chassis).
 2. **Aim (ii) — AMCL Failure Investigation & Detection:** Characterize and detect AMCL localization failures under three physical fault scenarios: **symmetric indoor corridors**, **dynamic LiDAR occlusion**, and the **Kidnapped Robot Problem (KRP)**.
@@ -48,21 +48,27 @@ Low-cost differential-drive mobile robots can compute collision-free global path
 
 ```text
 LiDAR_Car/
-├── README.md                          # Project & paper guide + milestone status + execution roadmap
-├── finalll.pdf                        # Original thesis/paper research proposal (CUET EEE)
-├── PAPER_DATA_COLLECTION_GUIDE.md     # Detailed data dictionary, tape-measurement protocol & statistics plan
-├── ROBOT_RUNBOOK_AND_PLAN.md          # Hardware pinout, serial symlinks, battery scaling & bringup checklist
-├── run.pdf                            # 89-page hardware & ROS 2 debugging history log
-├── routes_images/                     # Pre-rendered map previews for R1–R8 (START green, VIA orange, GOAL red)
-├── gggg/                              # Early verified 7-run Dijkstra doorway demo benchmark + raw JSONs
-├── slam_live_server.py / slam_live.html / start_slam_web.sh  # RViz2-style live SLAM mapping UI
-└── raspi_backup/
-    ├── maps/                          # Reference maps (active arena: room_map_s308.pgm/.yaml, 154x79 @ 0.05m/cell)
-    ├── robot_flash/FinalCode_ROS_SAFE_SERIAL/  # ESP32 firmware sketch
-    ├── robot_web/                     # Pi web control & Paper Lab dashboard (lab_server.py, paper_lab.html, start_all.sh)
-    ├── ros2_ws/config/                # Nav2 params (nav2_params_multi.yaml), BT XML, SLAM config
-    ├── ros2_ws/src/                   # ROS 2 packages (esp32_ros_bridge, rrt_planner, odom_tf_broadcaster, etc.)
-    └── paper_data/                    # Sample routes & trials CSVs backed up from Pi
+├── README.md                     # Project & paper guide, status, roadmap
+├── docs/
+│   ├── PAPER_DATA_COLLECTION_GUIDE.md   # Data dictionary, tape protocol, statistics plan
+│   ├── PAPER_OPERATOR_CHECKLIST.md      # Session start, per trial, session end
+│   ├── ROBOT_RUNBOOK_AND_PLAN.md        # Hardware, serial, battery scaling, bring-up
+│   ├── finalll.pdf                      # Research proposal (CUET EEE)
+│   └── run.pdf                          # Hardware & ROS 2 debugging log
+├── figures/
+│   ├── room_map_s308_2d.png, room_map_s308_markers.png
+│   └── routes/                          # R1-R8 route previews (START green, VIA orange, GOAL red)
+├── data/
+│   ├── sessions/                        # NEW paper data, one folder per session
+│   └── archive/                         # Old/demo data, not used in the paper
+├── scripts/                             # deploy_to_pi.sh, analyze_paper.py, recompute_candidates.py
+└── raspi_backup/                        # Mirror of the Pi (deploy_to_pi.sh copies from here)
+    ├── maps/                            # Active arena: room_map_s308.pgm/.yaml
+    ├── robot_flash/FinalCode_ROS_SAFE_SERIAL/  # ESP32 firmware
+    ├── robot_web/                       # lab_server.py, paper_lab.html, start_all.sh, SLAM web (_backups/ = old versions)
+    ├── ros2_ws/config/                  # Nav2 params, BT XML, SLAM config
+    ├── ros2_ws/src/                     # esp32_ros_bridge, rrt_planner, odom_tf_broadcaster, ...
+    └── paper_data/                      # Pi data-folder settings: routes.json, imu_offsets.json, README
 ```
 
 ---
@@ -82,7 +88,7 @@ LiDAR_Car/
   - Increased **`tolerance: 0.25`** on `GridBased` (`A*`) and `Dijkstra` (preventing spurious `A*` planning drops like run #6).
 
 ### Experiment Dashboard, Route Presets & Full Data Exporter (`/lab`)
-- **8 Standardized Routes (`R1–R8`)** validated on `room_map_s308.pgm` (previews in [`routes_images/`](./routes_images)) with a **`Route Preset (R1–R8)`** dropdown and live **Start (green) / Via (orange) / Goal (red)** markers in `paper_lab.html`:
+- **8 Standardized Routes (`R1–R8`)** validated on `room_map_s308.pgm` (previews in [`figures/routes/`](./figures/routes)) with a **`Route Preset (R1–R8)`** dropdown and live **Start (green) / Via (orange) / Goal (red)** markers in `paper_lab.html`:
   - `R1` **Open**: `G2 (4.24, -0.49) -> G1 (4.75, 1.34)` (`2.06 m`, min clr `0.43 m`)
   - `R2` **45 cm Gap**: `S1 (-0.52, 0.33) -> G5 (2.24, 0.45)` (`2.84 m`, min clr `0.20 m`, `gap_cm=45`)
   - `R3` **Corner (`~90°`)**: `S3 (4.42, 0.43) -> G3 (2.11, 1.15)` (`2.59 m`, min clr `0.28 m`)

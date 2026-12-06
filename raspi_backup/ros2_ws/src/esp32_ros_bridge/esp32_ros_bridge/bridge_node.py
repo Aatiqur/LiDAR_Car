@@ -57,6 +57,13 @@ class ESP32ROSBridge(Node):
             20
         )
 
+        self.pwm_pub = self.create_publisher(
+            Int64MultiArray,
+            '/motor_pwm',
+            20
+        )
+        self.last_pwm_lr = [0, 0]
+
         self.odom_pub = self.create_publisher(
             Odometry,
             '/odom',
@@ -285,6 +292,10 @@ class ESP32ROSBridge(Node):
 
         try:
             self.ser.write(command.encode())
+            self.last_pwm_lr = [int(left), int(right)]
+            pm = Int64MultiArray()
+            pm.data = list(self.last_pwm_lr)
+            self.pwm_pub.publish(pm)
 
         except Exception as e:
             self.get_logger().error(
@@ -632,6 +643,9 @@ class ESP32ROSBridge(Node):
         enc = Int64MultiArray()
         enc.data = [left_ticks, right_ticks]
         self.encoder_pub.publish(enc)
+        pm = Int64MultiArray()
+        pm.data = list(self.last_pwm_lr)
+        self.pwm_pub.publish(pm)
 
         # ============================================================
         # ODOMETRY

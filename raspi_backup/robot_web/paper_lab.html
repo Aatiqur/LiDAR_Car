@@ -39,22 +39,72 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;bor
  <div id="routeHint" class="hint" style="color:var(--teal);font-weight:600"></div>
 </div>
 <div>
+ <div class="card" id="sessCard">
+  <h3 style="display:flex;justify-content:space-between;align-items:center">
+   <span>Session &amp; Checks</span>
+   <span id="sessBadge" style="font-size:11.5px;font-weight:600;color:var(--red)">No session</span>
+  </h3>
+  <details id="sessDetails" open>
+   <summary style="cursor:pointer;font-size:12px;color:var(--teal);font-weight:600;margin-bottom:6px">Setup &amp; 4 Required Checks</summary>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div><label>Operator</label><input id="sOp" placeholder="name"></div>
+    <div><label>Room / Arena</label><input id="sRoom" value="Room S308 indoor arena"></div>
+    <div><label>Floor type</label><input id="sFloor" value="tiled concrete"></div>
+    <div><label>Lighting</label><input id="sLight" value="indoor LED"></div>
+    <div><label>Battery pack</label><input id="sPack" value="3S LiPo / Li-ion 14.8V"></div>
+    <div><label>Full-charge V</label><input id="sFullV" inputmode="decimal" value="14.4"></div>
+   </div>
+   <div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:end;margin-top:4px">
+    <div><label>Arena / layout photo</label><input id="sPhoto" type="file" accept="image/*" style="padding:4px;font-size:11.5px"></div>
+    <button id="sStartBtn" type="button" class="go" style="padding:7px 12px;font-size:13px">Start Session</button>
+   </div>
+   <div style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px;font-size:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">
+     <span>1. Gyro 30s (&lt;1°): <b id="chkGyro">–</b></span>
+     <button id="btnGyro" type="button" style="padding:4px 8px;font-size:11.5px">Run 30s</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0">
+     <span>2. Odom 1.00m: <b id="chkOdom">–</b></span>
+     <span><button id="btnOdomStart" type="button" style="padding:4px 6px;font-size:11.5px">Start</button>
+     <button id="btnOdomFin" type="button" style="padding:4px 6px;font-size:11.5px">Finish</button></span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0">
+     <span>3. Spin 360°: <b id="chkSpin">–</b></span>
+     <span><button id="btnSpinStart" type="button" style="padding:4px 6px;font-size:11.5px">Start</button>
+     <button id="btnSpinFin" type="button" style="padding:4px 6px;font-size:11.5px">Finish</button></span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">
+     <span>4. Fit &ge; 80%: <b id="chkLoc">–</b></span>
+     <button id="btnLocChk" type="button" style="padding:4px 8px;font-size:11.5px">Verify Fit</button>
+    </div>
+   </div>
+  </details>
+ </div>
  <div class="card"><h3>Run <span id="batchCount" style="color:var(--mute);font-weight:500"></span></h3>
-  <label>Route Preset (R1–R8)</label>
+  <label>Route Preset (R1–R8, Held-out H1–H2)</label>
   <select id="routeSel"><option value="">(custom / tap map or G)</option></select>
   <label>Batch / Folder name (for export)</label>
   <div style="display:flex;gap:6px"><input id="batch" placeholder="e.g. S1_to_G1_Astar" style="flex:1"><button id="autoBatch" type="button" style="white-space:nowrap;padding:6px 10px;font-size:12px">Auto-name</button></div>
   <label>Planner</label><select id="mode">
    <option value="selector">Selector (picks for you)</option><option value="GridBased">A*</option><option value="Dijkstra">Dijkstra</option>
    <option value="ThetaStar">Theta*</option><option value="HybridAStar">Hybrid A*</option><option value="RRT">RRT</option><option value="RRTStar">RRT*</option></select>
-  <label>Obstacle</label><select id="cond"><option value="none">none</option><option value="static_unmapped">box on the path</option><option value="moving_obstacle">moving obstacle</option><option value="gap">narrow gap</option></select>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-   <div><label>Gap width (cm)</label><input id="gapCm" inputmode="decimal" placeholder="e.g. 55"></div>
-   <div><label>Battery voltage</label><input id="bat" inputmode="decimal" placeholder="e.g. 14.2"></div>
+   <div><label>Obstacle condition</label><select id="cond"><option value="none">none</option><option value="static_unmapped">box on the path</option><option value="moving_obstacle">moving obstacle</option><option value="gap">narrow gap</option></select></div>
+   <div><label>Layout ID</label><input id="layoutId" placeholder="e.g. L1_none"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+   <div><label>Gap (cm)</label><input id="gapCm" inputmode="decimal" placeholder="e.g. 40"></div>
+   <div><label>Batt V (pre)</label><input id="bat" inputmode="decimal" placeholder="e.g. 14.2"></div>
+   <div><label>On tape mark?</label><select id="onTape"><option value="yes">yes</option><option value="no">no</option></select></div>
   </div>
   <label>Localization fault scenario</label>
   <select id="faultType"><option value="none">none (baseline)</option><option value="symmetry">symmetric corridor</option><option value="lidar_occlusion">dynamic LiDAR occlusion</option><option value="kidnapped_robot">kidnapped robot (KRP)</option></select>
-  <div style="display:flex;gap:6px;margin-top:6px"><button id="faultInBtn" type="button" style="flex:1;padding:6px;font-size:12px" disabled>Mark Fault Injected</button><button id="faultClrBtn" type="button" style="flex:1;padding:6px;font-size:12px" disabled>Fault Cleared</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+   <button id="faultInBtn" type="button" style="padding:6px;font-size:12px" disabled>Fault Injected</button>
+   <button id="faultClrBtn" type="button" style="padding:6px;font-size:12px" disabled>Fault Cleared</button>
+   <button id="mobCueBtn" type="button" style="padding:6px;font-size:12px" disabled>Moving Obs Push</button>
+   <button id="manHelpBtn" type="button" style="padding:6px;font-size:12px" disabled>Manual Help</button>
+  </div>
   <div class="big"><button class="go" id="go">GO</button><button id="home">Return to start</button></div>
   <div id="calInfo" class="hint" style="font-family:ui-monospace,monospace;font-size:12px"></div>
   <div id="rmsg" class="hint"></div>
@@ -62,14 +112,18 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;bor
  <div class="card" id="after" style="display:none"><h3>Last run</h3>
   <div class="res" id="res"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-   <div><label>Tape pos error (cm)</label><input id="tape" inputmode="decimal" placeholder="e.g. 5.5"></div>
+   <div><label>Tape pos error (abs cm) *</label><input id="tape" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 5.5"></div>
    <div><label>Tape yaw error (deg)</label><input id="tapeYaw" inputmode="decimal" placeholder="optional"></div>
+   <div><label>Battery V after run *</label><input id="batAfter" inputmode="decimal" placeholder="e.g. 13.9"></div>
+   <div><label>Manual help used?</label><select id="manHelp"><option value="no">no</option><option value="yes">yes</option></select></div>
   </div>
-  <label>Failure cause (if failed / stalled)</label><select id="cause">
-   <option value="">(auto / none)</option><option value="none">none</option><option value="planner_path">planner_path</option>
+  <label>Failure cause (required if fail)</label><select id="cause">
+   <option value="">(select cause if failed)</option><option value="none">none</option><option value="planner_path">planner_path</option>
    <option value="controller">controller</option><option value="localization">localization</option><option value="motor_battery">motor_battery</option>
    <option value="unmapped_obstacle">unmapped_obstacle</option><option value="moving_obstacle">moving_obstacle</option><option value="operator">operator</option><option value="other">other</option>
   </select>
+  <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="voidChk" type="checkbox" style="width:auto"><span>Mark trial VOID (invalid protocol/hardware glitch)</span></label>
+  <input id="voidReason" placeholder="Void reason (if VOID checked)" style="display:none;margin-top:4px">
   <label>Note, optional</label><input id="note">
   <div class="big"><button class="go" id="save">Save</button><button id="discard">Discard</button></div>
  </div>
@@ -86,7 +140,20 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;bor
   <input type="range" id="pwmMin" min="10" max="255" step="1" value="42" style="padding:0">
   <label style="display:flex;justify-content:space-between"><span>Start Kick PWM</span><b id="pwmKickV">67</b></label>
   <input type="range" id="pwmKick" min="10" max="255" step="1" value="67" style="padding:0">
-  <div class="big" style="margin-top:8px"><button class="go" id="applyPwmBtn" style="padding:7px">Apply PWM</button></div>
+  <div class="big" style="margin-top:8px;gap:6px"><button class="go" id="applyPwmBtn" style="padding:7px">Apply PWM</button><button id="freezeBtn" type="button" style="padding:7px;font-weight:600">Freeze Tune</button></div>
+  <div id="hashBadge" class="hint" style="font-family:ui-monospace,monospace;font-size:11.5px;margin-top:6px">Param hash: —</div>
+ </div>
+ <div class="card"><h3>Random Queue <span id="qStatus" style="color:var(--mute);font-weight:500"></span></h3>
+  <div id="qNext" class="hint" style="font-weight:600;color:var(--teal)">No queue active.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+   <div><label>Reps/cell (min 5)</label><input id="qReps" type="number" min="1" max="20" value="5"></div>
+   <div><label>Random seed</label><input id="qSeed" placeholder="auto"></div>
+  </div>
+  <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="qPilot" type="checkbox" style="width:auto"><span>Allow &lt;5/cell (Phase 0 pilot)</span></label>
+  <label>Routes in queue</label>
+  <div id="qRoutes" style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px"></div>
+  <div class="big" style="margin-top:8px"><button class="go" id="qMakeBtn" style="padding:7px;font-size:13px">Shuffle Queue</button><button id="qLoadBtn" type="button" style="padding:7px;font-size:13px">Load Next</button></div>
+  <div id="qCells" class="hint" style="font-size:11.5px;max-height:90px;overflow:auto"></div>
  </div>
  <div class="card"><h3>Saved trials &amp; Folder Export <span id="n" style="color:var(--mute)"></span></h3>
   <table id="sum"></table><table id="rows" style="margin-top:8px"></table>
@@ -122,14 +189,16 @@ const MARK_G=[
 ];
 const MARK_ALL=[...MARK_S,...MARK_G];
 const ROUTES_R1_R8=[
- {id:'R1',tag:'open',label:'R1 — Open (G2 → G1)',start:'G2',sx:4.24,sy:-0.49,syaw:1.57,goal:'G1',gx:4.75,gy:1.34,cond:'none',gap:'',note:'Place at G2 facing North (+90°), clear open bay (~2.06 m)'},
- {id:'R2',tag:'45cm_gap',label:'R2 — 45 cm Gap (S1 → G5)',start:'S1',sx:-0.52,sy:0.33,syaw:0.0,goal:'G5',gx:2.24,gy:0.45,cond:'gap',gap:'45',note:'Place at S1 facing East (0°), crosses 45 cm gap (~2.84 m)'},
+ {id:'R1',tag:'open',label:'R1 — Open (G2 → G1)',start:'G2',sx:4.24,sy:-0.49,syaw:1.57,goal:'G1',gx:4.75,gy:1.34,cond:'none',gap:'',note:'Place at G2 facing North (+90°), wide open bay (~2.06 m); add 1 center box for dual-lane test'},
+ {id:'R2',tag:'dual_gap',label:'R2 — Dual-Gap (G3 → G1)',start:'G3',sx:2.11,sy:1.15,syaw:0.0,goal:'G1',gx:4.75,gy:1.34,cond:'gap',gap:'40',note:'2 alternative paths: tight upper ~40 cm gap (3.19 m) vs wide lower bypass (3.50 m)'},
  {id:'R3',tag:'corner',label:'R3 — Corner (S3 → G3)',start:'S3',sx:4.42,sy:0.43,syaw:3.14,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at S3 facing West (180°), ~90° corner turn into middle bay (~2.59 m)'},
  {id:'R4',tag:'uturn',label:'R4 — U-turn 3pt (G1 → G5 → G2)',start:'G1',sx:4.75,sy:1.34,syaw:-2.8,via:'G5',vx:2.24,vy:0.45,goal:'G2',gx:4.24,gy:-0.49,cond:'none',gap:'',note:'3-point U-turn: Place at G1 facing SW, drives via G5 (180° loop) → G2 (~5.27 m)'},
  {id:'R5',tag:'clutter',label:'R5 — Clutter (S1 → G1)',start:'S1',sx:-0.52,sy:0.33,syaw:0.0,goal:'G1',gx:4.75,gy:1.34,cond:'static_unmapped',gap:'',note:'Place at S1 + place 1–2 unmapped boxes in open bays (~5.71 m)'},
  {id:'R6',tag:'wall',label:'R6 — Along Wall (G4 → W1)',start:'G4',sx:-0.90,sy:-0.23,syaw:1.57,goal:'W1',gx:-0.95,gy:1.50,cond:'none',gap:'',note:'Place at G4 facing North (+90°), hugs West wall → W1 (~1.77 m)'},
- {id:'R7',tag:'door',label:'R7 — Door (S2 → G2)',start:'S2',sx:0.66,sy:0.77,syaw:-0.5,goal:'G2',gx:4.24,gy:-0.49,cond:'none',gap:'',note:'Place at S2 facing SE, crosses both doorways → G2 (~4.12 m)'},
- {id:'R8',tag:'diagonal',label:'R8 — Diagonal (G4 → G3)',start:'G4',sx:-0.90,sy:-0.23,syaw:0.5,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at G4 facing NE, diagonal SW→NE across bay & doorway → G3 (~3.78 m)'}
+ {id:'R7',tag:'door',label:'R7 — Narrow 35cm (S2 → G2)',start:'S2',sx:0.66,sy:0.77,syaw:-0.5,goal:'G2',gx:4.24,gy:-0.49,cond:'gap',gap:'35',note:'Place at S2 facing SE, through 35 cm gap → G2 (~4.12 m)'},
+ {id:'R8',tag:'diagonal',label:'R8 — Diagonal (G4 → G3)',start:'G4',sx:-0.90,sy:-0.23,syaw:0.5,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at G4 facing NE, diagonal SW→NE across bay & doorway → G3 (~3.78 m)'},
+ {id:'H1',tag:'heldout_cross',label:'H1 — Held-out Cross (S1 → G3)',start:'S1',sx:-0.52,sy:0.33,syaw:0.2,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'HELD-OUT selector test route: S1 → G3'},
+ {id:'H2',tag:'heldout_long',label:'H2 — Held-out Gap (S2 → W1)',start:'S2',sx:0.66,sy:0.77,syaw:2.6,goal:'W1',gx:-0.95,gy:1.50,cond:'gap',gap:'40',note:'HELD-OUT selector test route: S2 → W1 with 40 cm gap'}
 ];
 let activeRoute=null,viaPt=null,pickingVia=false;
 function drawRoutePin(x,y,fill,tag){
@@ -266,14 +335,37 @@ try{
  if(lg){goal=JSON.parse(lg);goalLocked=localStorage.getItem('goal_locked')==='1';syncGoalUI()}
 }catch(e){}
 $('bat').oninput=()=>{try{localStorage.setItem('bat',$('bat').value)}catch(e){}};
+$('bat').onchange=async()=>{const v=parseFloat($('bat').value);if(!isNaN(v)&&v>=5&&v<=20&&!L.tune_frozen){const r=await post('/lab/motor_tune',{battery_volts:v,rescale:true});if(r.motor_tune)syncPwm(r.motor_tune,true);say(r.message,!r.ok);}};
 $('mode').onchange=()=>{if(activeRoute)setAutoBatch()};
 $('gapCm').oninput=()=>{try{localStorage.setItem('gapCm',$('gapCm').value)}catch(e){}};
 $('batch').oninput=()=>{try{localStorage.setItem('batch',$('batch').value)}catch(e){}render()};
 $('autoBatch').onclick=setAutoBatch;
 $('faultInBtn').onclick=async()=>{const r=await post('/lab/fault_mark',{action:'inject'});say(r.message,!r.ok)};
 $('faultClrBtn').onclick=async()=>{const r=await post('/lab/fault_mark',{action:'clear'});say(r.message,!r.ok)};
+$('mobCueBtn').onclick=async()=>{const r=await post('/lab/event_mark',{action:'moving_obs_in'});say(r.message,!r.ok)};
+$('manHelpBtn').onclick=async()=>{const r=await post('/lab/event_mark',{action:'manual_help'});$('manHelp').value='yes';say(r.message,!r.ok)};
+$('voidChk').onchange=()=>{$('voidReason').style.display=$('voidChk').checked?'':'none'};
+async function uploadPhoto(file,layoutId){
+ if(!file)return '';
+ const data_b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});
+ const r=await post('/lab/photo',{name:'arena_'+Date.now(),ext:(file.name.split('.').pop()||'jpg'),layout_id:layoutId||'',data_b64});
+ return r.ok?r.path:'';
+}
+$('sStartBtn').onclick=async()=>{
+ const lid=$('layoutId').value.trim();
+ const pf=$('sPhoto').files[0];
+ const photoPath=pf?await uploadPhoto(pf,lid):'';
+ const r=await post('/lab/session',{operator:$('sOp').value,room_arena:$('sRoom').value,floor_type:$('sFloor').value,lighting:$('sLight').value,battery_pack_type:$('sPack').value,full_charge_v:$('sFullV').value,arena_photo:photoPath});
+ say(r.message,!r.ok);poll();
+};
+$('btnGyro').onclick=async()=>{const r=await post('/lab/check/gyro',{duration_s:30});say(r.message,!r.ok);poll()};
+$('btnOdomStart').onclick=async()=>{const r=await post('/lab/check/odom_start');say(r.message,!r.ok);poll()};
+$('btnOdomFin').onclick=async()=>{const v=prompt('Enter tape-measured distance driven (metres, e.g. 1.00):','1.00');if(v==null)return;const r=await post('/lab/check/odom_finish',{tape_m:parseFloat(v)});say(r.message,!r.ok);poll()};
+$('btnSpinStart').onclick=async()=>{const r=await post('/lab/check/spin_start');say(r.message,!r.ok);poll()};
+$('btnSpinFin').onclick=async()=>{const v=prompt('Enter actual turn angle rotated (degrees, e.g. 360):','360');if(v==null)return;const r=await post('/lab/check/spin_finish',{actual_deg:parseFloat(v)});say(r.message,!r.ok);poll()};
+$('btnLocChk').onclick=async()=>{const r=await post('/lab/check/localization');say(r.message,!r.ok);poll()};
 $('go').onclick=async()=>{if(!goal)return say('Tap a goal on the map first.',1);if(!$('bat').value){$('bat').focus();return say('Type the battery voltage first.',1)}
- busy=true;$('go').disabled=true;say('Planning…');const gLbl=nearMark(MARK_ALL,goal.x,goal.y);const rc=activeRoute?activeRoute.id:'';const sLbl=activeRoute?activeRoute.start:'';const r=await post('/lab/start',{x:goal.x,y:goal.y,yaw:goal.yaw,vx:viaPt?viaPt.x:null,vy:viaPt?viaPt.y:null,via_label:viaPt?(viaPt.label||''):'',mode:$('mode').value,condition:$('cond').value,gap_cm:$('gapCm').value,fault_type:$('faultType').value,start_label:sLbl,goal_label:gLbl,route_code:rc,battery_v:$('bat').value,batch:$('batch').value.trim()});say(r.message,!r.ok);busy=false;poll()};
+ busy=true;$('go').disabled=true;say('Planning…');const gLbl=nearMark(MARK_ALL,goal.x,goal.y);const rc=activeRoute?activeRoute.id:'';const sLbl=activeRoute?activeRoute.start:'';const r=await post('/lab/start',{x:goal.x,y:goal.y,yaw:goal.yaw,vx:viaPt?viaPt.x:null,vy:viaPt?viaPt.y:null,via_label:viaPt?(viaPt.label||''):'',mode:$('mode').value,condition:$('cond').value,gap_cm:$('gapCm').value,layout_id:$('layoutId').value.trim(),on_tape_mark:$('onTape').value,fault_type:$('faultType').value,start_label:sLbl,goal_label:gLbl,route_code:rc,battery_v:$('bat').value,batch:$('batch').value.trim()});say(r.message,!r.ok);busy=false;poll()};
 $('home').onclick=async()=>{say('Planning the way back…');const r=await post('/lab/return');say(r.message,!r.ok);poll()};
 $('stop').onclick=async()=>{const r=await post('/lab/stop');say('STOP sent.',0);poll()};
 $('loc').onclick=async()=>{say('Matching laser to map…');const r=await post('/localize');say(r.message,!r.ok)};
@@ -284,8 +376,8 @@ $('calImuBtn').onclick=async()=>{
  const r=await post('/lab/calibrate_imu',{seconds:15});
  say(r.message,!r.ok);poll();
 };
-$('save').onclick=async()=>{const r=await post('/lab/save',{batch:$('batch').value.trim(),tape_err_cm:$('tape').value,tape_yaw_err_deg:$('tapeYaw').value,gap_cm:$('gapCm').value,fault_type:$('faultType').value,cause:$('cause').value,notes:$('note').value});say(r.message,!r.ok);$('tape').value='';$('tapeYaw').value='';$('cause').value='';$('note').value='';poll()};
-$('discard').onclick=async()=>{const r=await post('/lab/discard');say(r.message,!r.ok);poll()};
+$('save').onclick=async()=>{let tv=$('tape').value.trim();if(tv!==''){const n=parseFloat(tv);if(isNaN(n))return say('Tape error must be a number in cm.',1);tv=String(Math.abs(n))}const isVoid=$('voidChk').checked;const r=await post('/lab/save',{batch:$('batch').value.trim(),tape_err_cm:tv,tape_yaw_err_deg:$('tapeYaw').value,battery_v_after:$('batAfter').value.trim(),manual_help:$('manHelp').value,layout_id:$('layoutId').value.trim(),result:isVoid?'void':'auto',void_reason:$('voidReason').value.trim(),gap_cm:$('gapCm').value,fault_type:$('faultType').value,cause:$('cause').value,notes:$('note').value});say(r.message,!r.ok);if(r.ok){$('tape').value='';$('tapeYaw').value='';$('batAfter').value='';$('manHelp').value='no';$('voidChk').checked=false;$('voidReason').value='';$('voidReason').style.display='none';$('cause').value='';$('note').value='';await poll();if(L.queue&&L.queue.next_item)loadQueueItem(L.queue.next_item);}};
+$('discard').onclick=async()=>{const why=prompt('Reason for discarding this trial?','operator_abort');if(why===null)return;const r=await post('/lab/discard',{reason:why||'operator_discard'});say(r.message,!r.ok);poll()};
 $('dlFolder').onclick=()=>{
  const bName=$('batch').value.trim();
  const scVal=$('expScope').value;
@@ -329,6 +421,30 @@ $('pwmLim').onchange=()=>pushPwm();
 $('pwmMin').onchange=()=>pushPwm();
 $('pwmKick').onchange=()=>pushPwm();
 $('applyPwmBtn').onclick=()=>pushPwm();
+$('freezeBtn').onclick=async()=>{const next=!L.tune_frozen;const r=await post('/lab/freeze',{frozen:next});say(r.message,!r.ok);poll();};
+['R1','R2','R3','R4','R5','R6','R7','R8','H1','H2'].forEach(rid=>{
+ const lb=document.createElement('label');lb.style.cssText='display:inline-flex;align-items:center;gap:3px;margin:0';
+ const cb=document.createElement('input');cb.type='checkbox';cb.className='qr';cb.value=rid;cb.checked=['R1','R2','R3','R5','R7'].includes(rid);cb.style.width='auto';
+ lb.appendChild(cb);lb.appendChild(document.createTextNode(rid));$('qRoutes').appendChild(lb);
+});
+function loadQueueItem(it){
+ if(!it)return say('Queue complete!');
+ if(goalLocked){goalLocked=false;try{localStorage.setItem('goal_locked','0')}catch(ex){}}
+ $('routeSel').value=it.route;$('routeSel').onchange();
+ $('mode').value=it.mode;if(activeRoute)setAutoBatch();
+ $('qNext').textContent=`Loaded: ${it.route} · ${NAME[it.mode]||it.mode}`;
+}
+$('qMakeBtn').onclick=async()=>{
+ const routes=[...document.querySelectorAll('.qr:checked')].map(x=>x.value);
+ const modes=['selector','GridBased','Dijkstra','ThetaStar','HybridAStar','RRT','RRTStar'];
+ const allowPilot=$('qPilot').checked;
+ const reps=Math.max(allowPilot?1:5,parseInt($('qReps').value||'5',10));
+ $('qReps').value=reps;
+ const seedVal=$('qSeed').value.trim();
+ const r=await post('/lab/queue',{routes,modes,reps,allow_pilot:allowPilot,seed:seedVal?parseInt(seedVal,10):null});
+ say(r.message,!r.ok);await poll();if(r.ok&&L.queue&&L.queue.next_item)loadQueueItem(L.queue.next_item);
+};
+$('qLoadBtn').onclick=()=>{if(L.queue&&L.queue.next_item)loadQueueItem(L.queue.next_item);else say('No queued run remaining.',1);};
 $('archBtn').onclick=async()=>{
  const bName=$('batch').value.trim();
  const scVal=$('expScope').value;
@@ -340,13 +456,32 @@ $('archBtn').onclick=async()=>{
 };
 function f(v,d=1){return v==null||v===''?'–':(+v).toFixed(d)}
 function render(){const D=S.details||{},fz=D.fit,e=$('fit');e.textContent='position '+(fz==null?'?':fz>=0.6?'OK':'LOST')+(fz==null?'':' '+Math.round(fz*100)+'%');e.style.background=fz!=null&&fz>=0.6?'#2f8a3a':'#c0392b';
- const moving=S.state==='moving',ic=L.imu_cal||{},calOn=!!ic.active;
+ const moving=S.state==='moving'||!!L.settling,ic=L.imu_cal||{},calOn=!!ic.active,frozen=!!L.tune_frozen;
+ const sess=L.session,cks=L.checks||{},miss=L.checks_missing||[];
+ $('sessBadge').textContent=sess?(miss.length?`${sess.session_id} (${miss.length} checks left)`:`${sess.session_id} READY`):'No session';
+ $('sessBadge').style.color=sess?(miss.length?'#d97706':'var(--ok)'):'var(--red)';
+ if(sess&&!$('sOp').value)$('sOp').value=sess.operator||'';
+ const fmtChk=(id,key)=>{const c=cks[key];const el=$(id);if(!c){el.textContent='pending';el.style.color='var(--mute)';}else{const ok=String(c.passed)==='True'||c.passed===true;el.textContent=ok?'PASS':'FAIL';el.style.color=ok?'var(--ok)':'var(--red)';}};
+ fmtChk('chkGyro','gyro_30s');fmtChk('chkOdom','odom_1m');fmtChk('chkSpin','spin_360');fmtChk('chkLoc','localization');
+ $('btnGyro').disabled=moving||!sess||(L.gyro_check&&L.gyro_check.active);
+ $('btnOdomStart').disabled=!sess||moving;$('btnOdomFin').disabled=!sess||!L.odom_check_active;
+ $('btnSpinStart').disabled=!sess||moving;$('btnSpinFin').disabled=!sess||!L.spin_check_active;
+ $('btnLocChk').disabled=!sess||moving;
  $('calImuBtn').disabled=moving||calOn;
  $('calImuBtn').textContent=calOn?`Calibrating ${Math.ceil(ic.remaining_s||0)}s…`:'Calibrate IMU (15s)';
  $('calImuBtn').style.background=calOn?'#d97706':'#0f766e';
  if(calOn){$('calInfo').textContent=ic.message||'Calibrating IMU… keep robot still';$('msg').textContent=ic.message||'Calibrating IMU…';}
  else if(ic.offsets){const o=ic.offsets;$('calInfo').textContent=`IMU offset: gz ${o.gz_off_dps>0?'+':''}${o.gz_off_dps} dps · drift ${o.yaw_bias_deg_min>0?'+':''}${o.yaw_bias_deg_min} deg/min (${o.calibrated_at})`;}
- $('go').disabled=moving||busy||calOn||!!L.pending;$('home').disabled=moving||calOn||!L.home||!!L.pending;$('faultInBtn').disabled=!moving;$('faultClrBtn').disabled=!moving;
+ $('pwmLim').disabled=frozen;$('pwmMin').disabled=frozen;$('pwmKick').disabled=frozen;$('applyPwmBtn').disabled=frozen;
+ $('freezeBtn').textContent=frozen?'Unfreeze Tune':'Freeze Tune';
+ $('freezeBtn').style.background=frozen?'#1e40af':'#fff';$('freezeBtn').style.color=frozen?'#fff':'var(--ink)';
+ $('hashBadge').textContent=`Hash: ${L.param_hash||'—'} ${frozen?'[FROZEN FOR PAPER]':'[unfrozen]'}`;
+ const q=L.queue||{};
+ $('qStatus').textContent=q.total?`(${q.pos}/${q.total}, seed ${q.seed})`:'';
+ if(q.next_item){$('qNext').textContent=`Next (${q.pos+1}/${q.total}): ${q.next_item.route} · ${NAME[q.next_item.mode]||q.next_item.mode}`;}
+ else if(q.total){$('qNext').textContent=`Queue complete (${q.total}/${q.total})!`;}
+ $('qCells').innerHTML=(L.cells||[]).map(c=>`<span style="margin-right:8px;color:${c.n>=5?'#2f8a3a':'#66706f'}">${c.route}·${NAME[c.mode]||c.mode}: <b>${c.n}</b></span>`).join('');
+ $('go').disabled=moving||busy||calOn||!!L.pending;$('home').disabled=moving||calOn||!L.home||!!L.pending;$('faultInBtn').disabled=S.state!=='moving';$('faultClrBtn').disabled=S.state!=='moving';$('mobCueBtn').disabled=S.state!=='moving';$('manHelpBtn').disabled=S.state!=='moving';
  if(moving)$('msg').textContent=(L.trial?`${L.trial.planner}: `:'')+`driving… ${S.elapsed??''} s`+(D.fb?`, ${D.fb.remaining} m left`:'');
  const p=L.pending;$('after').style.display=p?'':'none';
  if(p)$('res').innerHTML=[['Result',`<span class="${p.result=='success'?'good':'bad'}">${p.nav_result}</span>`],['Planner',p.planner+(p.mode=='selector'?' (selector)':'')],['Time',p.seconds+' s'],['Distance',p.driven_m+' m'],['Error (AMCL)',p.amcl_err_cm+' cm'],['Longest stop',p.stall_s+' s']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
