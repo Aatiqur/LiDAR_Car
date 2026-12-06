@@ -74,26 +74,27 @@ CLEARANCE_CAP_M = pr.CLEARANCE_CAP_M
 DEFAULT_W = dict(clear_ref=0.50, w_clear=3.0, w_highcost=2.0, w_turn=1.0, w_len=1.0, w_time=0.0, rrt_samples=1)
 CONDITIONS = ['none', 'static_unmapped', 'moving_obstacle', 'gap']
 FAULT_TYPES = ['none', 'symmetry', 'lidar_occlusion', 'kidnapped_robot']
-CAUSES = ['', 'none', 'planner_path', 'controller', 'localization', 'motor_battery',
-          'unmapped_obstacle', 'moving_obstacle', 'operator', 'other']
+CAUSES = ['', 'none', 'F1_planner_path', 'F2_controller', 'F3_localization', 'F4_motor_battery',
+          'F5_unmapped_obstacle', 'F6_moving_obstacle', 'operator', 'other',
+          'planner_path', 'controller', 'localization', 'motor_battery', 'unmapped_obstacle', 'moving_obstacle']  # last six: old names, kept so old rows still load
 
-LANDMARK_S = [('S1', -0.52, 0.33), ('S2', 0.66, 0.77), ('S3', 4.42, 0.43)]
-LANDMARK_G = [('G1', 4.75, 1.34), ('G2', 4.24, -0.49), ('G3', 2.11, 1.15),
-              ('G4', -0.90, -0.23), ('G5', 2.24, 0.45), ('W1', -0.95, 1.50)]
+LANDMARK_S = [('S1', 0.09, 0.01), ('S2', 1.39, 0.29), ('S3', 5.09, 0.05)]
+LANDMARK_G = [('G1', 5.39, 0.86), ('G2', 4.86, -0.9), ('G3', 2.8, 0.82),
+              ('G4', -0.22, -0.61), ('G5', 3.03, -0.01), ('W1', 0.09, 1.18)]
 LANDMARK_ALL = LANDMARK_S + LANDMARK_G
 
 # Fixed routes (R1-R8) + held-out selector test routes (H1-H2)
 BUILTIN_ROUTES = {
-    'R1': dict(id='R1', tag='open', start_label='G2', sx=4.24, sy=-0.49, goal_label='G1', gx=4.75, gy=1.34, condition='none', gap_cm='', heldout=False),
-    'R2': dict(id='R2', tag='dual_gap', start_label='G3', sx=2.11, sy=1.15, goal_label='G1', gx=4.75, gy=1.34, condition='gap', gap_cm='40', heldout=False),
-    'R3': dict(id='R3', tag='corner', start_label='S3', sx=4.42, sy=0.43, goal_label='G3', gx=2.11, gy=1.15, condition='none', gap_cm='', heldout=False),
-    'R4': dict(id='R4', tag='uturn', start_label='G1', sx=4.75, sy=1.34, via_label='G5', vx=2.24, vy=0.45, goal_label='G2', gx=4.24, gy=-0.49, condition='none', gap_cm='', heldout=False),
-    'R5': dict(id='R5', tag='clutter', start_label='S1', sx=-0.52, sy=0.33, goal_label='G1', gx=4.75, gy=1.34, condition='static_unmapped', gap_cm='', heldout=False),
-    'R6': dict(id='R6', tag='wall', start_label='G4', sx=-0.90, sy=-0.23, goal_label='W1', gx=-0.95, gy=1.50, condition='none', gap_cm='', heldout=False),
-    'R7': dict(id='R7', tag='door', start_label='S2', sx=0.66, sy=0.77, goal_label='G2', gx=4.24, gy=-0.49, condition='gap', gap_cm='35', heldout=False),
-    'R8': dict(id='R8', tag='diagonal', start_label='G4', sx=-0.90, sy=-0.23, goal_label='G3', gx=2.11, gy=1.15, condition='none', gap_cm='', heldout=False),
-    'H1': dict(id='H1', tag='heldout_cross', start_label='S1', sx=-0.52, sy=0.33, goal_label='G3', gx=2.11, gy=1.15, condition='none', gap_cm='', heldout=True),
-    'H2': dict(id='H2', tag='heldout_long', start_label='S2', sx=0.66, sy=0.77, goal_label='W1', gx=-0.95, gy=1.50, condition='gap', gap_cm='40', heldout=True),
+    'R1': dict(id='R1', tag='open', start_label='G2', sx=4.86, sy=-0.9, goal_label='G1', gx=5.39, gy=0.86, condition='none', gap_cm='', heldout=False),
+    'R2': dict(id='R2', tag='dual_gap', start_label='G3', sx=2.8, sy=0.82, goal_label='G1', gx=5.39, gy=0.86, condition='gap', gap_cm='40', heldout=False),
+    'R3': dict(id='R3', tag='corner', start_label='S3', sx=5.09, sy=0.05, goal_label='G3', gx=2.8, gy=0.82, condition='none', gap_cm='', heldout=False),
+    'R4': dict(id='R4', tag='uturn', start_label='G1', sx=5.39, sy=0.86, via_label='G5', vx=3.03, vy=-0.01, goal_label='G2', gx=4.86, gy=-0.9, condition='none', gap_cm='', heldout=False),
+    'R5': dict(id='R5', tag='clutter', start_label='S1', sx=0.09, sy=0.01, goal_label='G1', gx=5.39, gy=0.86, condition='static_unmapped', gap_cm='', heldout=False),
+    'R6': dict(id='R6', tag='wall', start_label='G4', sx=-0.22, sy=-0.61, goal_label='W1', gx=0.09, gy=1.18, condition='none', gap_cm='', heldout=False),
+    'R7': dict(id='R7', tag='door', start_label='S2', sx=1.39, sy=0.29, goal_label='G2', gx=4.86, gy=-0.9, condition='gap', gap_cm='35', heldout=False),
+    'R8': dict(id='R8', tag='diagonal', start_label='G4', sx=-0.22, sy=-0.61, goal_label='G3', gx=2.8, gy=0.82, condition='none', gap_cm='', heldout=False),
+    'H1': dict(id='H1', tag='heldout_cross', start_label='S1', sx=0.09, sy=0.01, goal_label='G3', gx=2.8, gy=0.82, condition='none', gap_cm='', heldout=True),
+    'H2': dict(id='H2', tag='heldout_long', start_label='S2', sx=1.39, sy=0.29, goal_label='W1', gx=0.09, gy=1.18, condition='gap', gap_cm='40', heldout=True),
 }
 
 REQUIRED_CHECKS = ('gyro_30s', 'odom_1m', 'spin_360', 'localization')
@@ -703,13 +704,25 @@ class Lab(rms.App):
         if not routes or not modes:
             return dict(ok=False, message='Pick at least one route and one planner.')
         seed = int(d.get('seed') or int(time.time()) % 100000)
-        items = []
-        for r in routes:
-            br = BUILTIN_ROUTES.get(r, {})
-            cond = d.get('condition') or br.get('condition', 'none')
-            gap = br.get('gap_cm', '')
-            items.extend([dict(route=r, mode=m, condition=cond, gap_cm=gap) for m in modes for _ in range(reps)])
-        random.Random(seed).shuffle(items)
+        conds = [c for c in (d.get('conditions') or []) if c in ('none', 'static_unmapped', 'moving_obstacle', 'gap')]
+        gap_req = str(d.get('gap_cm') or '').strip()
+        rng = random.Random(seed)
+        blocks = []
+        for c in (conds or [None]):
+            block = []
+            for r in routes:
+                br = BUILTIN_ROUTES.get(r, {})
+                cond = c or d.get('condition') or br.get('condition', 'none')
+                gap = gap_req if cond == 'gap' and gap_req else br.get('gap_cm', '')
+                block.extend([dict(route=r, mode=m, condition=cond, gap_cm=gap) for m in modes for _ in range(reps)])
+            rng.shuffle(block)
+            blocks.append(block)
+        if not d.get('block_by_condition', True):
+            items = [it for b in blocks for it in b]
+            rng.shuffle(items)
+        else:
+            rng.shuffle(blocks)          # condition order is random too, but each condition stays together
+            items = [it for b in blocks for it in b]
         with self.lock:
             self.queue = dict(items=items, pos=0, seed=seed, reps=reps, routes=routes, modes=modes)
             jsave(QUEUE_JSON, self.queue)
@@ -886,6 +899,9 @@ class Lab(rms.App):
             fit = self.match(rel, p[0], p[1], 0.0)
             with self.lock:
                 self.fit, self.fit_t = fit, time.time()
+
+    def set_initial_pose(self, x, y, yaw):
+        return self.do_initialpose(x, y, yaw)
 
     def auto_localize(self, wide=False):
         with self.lock:

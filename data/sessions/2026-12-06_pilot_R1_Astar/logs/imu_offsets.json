@@ -1,0 +1,1 @@
+{"calibrated_at": "2026-12-04 13:57:19", "duration_s": 15.04, "samples": 295, "ax_off_g": -0.01378, "ay_off_g": -0.00581, "az_off_g": 0.00063, "gx_off_rad_s": -5e-06, "gy_off_rad_s": 0.000575, "gz_off_rad_s": 0.000571, "gz_off_dps": 0.0327, "yaw_bias_rad_s": 0.000602, "yaw_bias_deg_min": 2.07}

@@ -1,0 +1,11 @@
+trial_id,route,planner,condition,category,what_happened,driven_m,seconds,counts_as_real_trial
+20261206_074051,R2,ThetaStar,gap 40 cm,system_reboot,"Nav2 failed (4.40 m, AMCL err 57 cm); Pi rebooted before save, result lost",4.40,,yes (real outcome; lost before save)
+20261206_095104,R1,GridBased,none,operator_error_goal,"Goal sent as start pose G2 instead of G1; 'Reached goal' at once",0.00,0.0,no
+20261206_095505,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; result lost in Pi reboot",,,no
+20261206_112244,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; 'success' after 0.06 m",0.06,1.2,no
+20261206_112742,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; robot only rotated",0.07,3.0,no
+20261206_113916,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; 'success' after 0.07 m",0.07,0.9,no
+20261206_114204,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; rotated, stalled 19.6 s, 5 recoveries, stopped by user",0.20,23.1,no
+20261206_114605,R1,GridBased,none,operator_error_goal,"Goal sent as start pose; 'success' after 0.02 m",0.02,1.7,no
+20261206_115024,R1,GridBased,none,operator_discard,"Valid run with correct goal: success, 2.05 m, AMCL err 16.2 cm; operator chose not to save and re-ran",2.05,9.6,yes (valid success not saved)
+20261206_115827,R1,GridBased,gap 40 cm,operator_discard,"Valid run: FAIL, 120 s limit, 14 recoveries, stall 20.7 s, AMCL err 3.0 cm; operator chose not to save, re-ran as 20261206_120213",5.13,120.0,yes (valid failure not saved)

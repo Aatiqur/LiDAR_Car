@@ -118,9 +118,9 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;bor
    <div><label>Manual help used?</label><select id="manHelp"><option value="no">no</option><option value="yes">yes</option></select></div>
   </div>
   <label>Failure cause (required if fail)</label><select id="cause">
-   <option value="">(select cause if failed)</option><option value="none">none</option><option value="planner_path">planner_path</option>
-   <option value="controller">controller</option><option value="localization">localization</option><option value="motor_battery">motor_battery</option>
-   <option value="unmapped_obstacle">unmapped_obstacle</option><option value="moving_obstacle">moving_obstacle</option><option value="operator">operator</option><option value="other">other</option>
+   <option value="">(select cause if failed)</option><option value="none">none (success)</option><option value="F1_planner_path">F1 planner path (path too tight / bad)</option>
+   <option value="F2_controller">F2 controller (stall, spin, no progress)</option><option value="F3_localization">F3 localization (position lost)</option><option value="F4_motor_battery">F4 motor / battery</option>
+   <option value="F5_unmapped_obstacle">F5 unmapped static obstacle</option><option value="F6_moving_obstacle">F6 moving obstacle</option><option value="operator">operator mistake</option><option value="other">other (write note)</option>
   </select>
   <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="voidChk" type="checkbox" style="width:auto"><span>Mark trial VOID (invalid protocol/hardware glitch)</span></label>
   <input id="voidReason" placeholder="Void reason (if VOID checked)" style="display:none;margin-top:4px">
@@ -152,6 +152,14 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px;bor
   <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="qPilot" type="checkbox" style="width:auto"><span>Allow &lt;5/cell (Phase 0 pilot)</span></label>
   <label>Routes in queue</label>
   <div id="qRoutes" style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px"></div>
+  <label>Planners in queue</label>
+  <div id="qModes" style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px"></div>
+  <label>Conditions in queue</label>
+  <div id="qConds" style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+   <div><label>Gap cm (for narrow gap)</label><input id="qGap" inputmode="decimal" value="40"></div>
+   <div><label>Order</label><select id="qBlock"><option value="1">one condition at a time</option><option value="0">fully mixed</option></select></div>
+  </div>
   <div class="big" style="margin-top:8px"><button class="go" id="qMakeBtn" style="padding:7px;font-size:13px">Shuffle Queue</button><button id="qLoadBtn" type="button" style="padding:7px;font-size:13px">Load Next</button></div>
   <div id="qCells" class="hint" style="font-size:11.5px;max-height:90px;overflow:auto"></div>
  </div>
@@ -182,23 +190,23 @@ function buildBase(){base=document.createElement('canvas');base.width=M.w;base.h
 function line(p,col,w,dash){if(!p||p.length<2)return;cx.beginPath();cx.strokeStyle=col;cx.lineWidth=w*R();cx.setLineDash(dash?dash.map(v=>v*R()):[]);p.forEach((q,i)=>{const[a,b]=w2c(q[0],q[1]);i?cx.lineTo(a,b):cx.moveTo(a,b)});cx.stroke();cx.setLineDash([])}
 function dot(x,y,r,col){const[a,b]=w2c(x,y);cx.beginPath();cx.arc(a,b,r*R(),0,7);cx.fillStyle=col;cx.fill()}
 const MARK_S=[
- {name:'S1',x:-0.52,y:0.33},{name:'S2',x:0.66,y:0.77},{name:'S3',x:4.42,y:0.43}
+ {name:'S1',x:0.09,y:0.01},{name:'S2',x:1.39,y:0.29},{name:'S3',x:5.09,y:0.05}
 ];
 const MARK_G=[
- {name:'G1',x:4.75,y:1.34},{name:'G2',x:4.24,y:-0.49},{name:'G3',x:2.11,y:1.15},{name:'G4',x:-0.90,y:-0.23},{name:'G5',x:2.24,y:0.45},{name:'W1',x:-0.95,y:1.50}
+ {name:'G1',x:5.39,y:0.86},{name:'G2',x:4.86,y:-0.9},{name:'G3',x:2.8,y:0.82},{name:'G4',x:-0.22,y:-0.61},{name:'G5',x:3.03,y:-0.01},{name:'W1',x:0.09,y:1.18}
 ];
 const MARK_ALL=[...MARK_S,...MARK_G];
 const ROUTES_R1_R8=[
- {id:'R1',tag:'open',label:'R1 — Open (G2 → G1)',start:'G2',sx:4.24,sy:-0.49,syaw:1.57,goal:'G1',gx:4.75,gy:1.34,cond:'none',gap:'',note:'Place at G2 facing North (+90°), wide open bay (~2.06 m); add 1 center box for dual-lane test'},
- {id:'R2',tag:'dual_gap',label:'R2 — Dual-Gap (G3 → G1)',start:'G3',sx:2.11,sy:1.15,syaw:0.0,goal:'G1',gx:4.75,gy:1.34,cond:'gap',gap:'40',note:'2 alternative paths: tight upper ~40 cm gap (3.19 m) vs wide lower bypass (3.50 m)'},
- {id:'R3',tag:'corner',label:'R3 — Corner (S3 → G3)',start:'S3',sx:4.42,sy:0.43,syaw:3.14,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at S3 facing West (180°), ~90° corner turn into middle bay (~2.59 m)'},
- {id:'R4',tag:'uturn',label:'R4 — U-turn 3pt (G1 → G5 → G2)',start:'G1',sx:4.75,sy:1.34,syaw:-2.8,via:'G5',vx:2.24,vy:0.45,goal:'G2',gx:4.24,gy:-0.49,cond:'none',gap:'',note:'3-point U-turn: Place at G1 facing SW, drives via G5 (180° loop) → G2 (~5.27 m)'},
- {id:'R5',tag:'clutter',label:'R5 — Clutter (S1 → G1)',start:'S1',sx:-0.52,sy:0.33,syaw:0.0,goal:'G1',gx:4.75,gy:1.34,cond:'static_unmapped',gap:'',note:'Place at S1 + place 1–2 unmapped boxes in open bays (~5.71 m)'},
- {id:'R6',tag:'wall',label:'R6 — Along Wall (G4 → W1)',start:'G4',sx:-0.90,sy:-0.23,syaw:1.57,goal:'W1',gx:-0.95,gy:1.50,cond:'none',gap:'',note:'Place at G4 facing North (+90°), hugs West wall → W1 (~1.77 m)'},
- {id:'R7',tag:'door',label:'R7 — Narrow 35cm (S2 → G2)',start:'S2',sx:0.66,sy:0.77,syaw:-0.5,goal:'G2',gx:4.24,gy:-0.49,cond:'gap',gap:'35',note:'Place at S2 facing SE, through 35 cm gap → G2 (~4.12 m)'},
- {id:'R8',tag:'diagonal',label:'R8 — Diagonal (G4 → G3)',start:'G4',sx:-0.90,sy:-0.23,syaw:0.5,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'Place at G4 facing NE, diagonal SW→NE across bay & doorway → G3 (~3.78 m)'},
- {id:'H1',tag:'heldout_cross',label:'H1 — Held-out Cross (S1 → G3)',start:'S1',sx:-0.52,sy:0.33,syaw:0.2,goal:'G3',gx:2.11,gy:1.15,cond:'none',gap:'',note:'HELD-OUT selector test route: S1 → G3'},
- {id:'H2',tag:'heldout_long',label:'H2 — Held-out Gap (S2 → W1)',start:'S2',sx:0.66,sy:0.77,syaw:2.6,goal:'W1',gx:-0.95,gy:1.50,cond:'gap',gap:'40',note:'HELD-OUT selector test route: S2 → W1 with 40 cm gap'}
+ {id:'R1',tag:'open',label:'R1 — Open (G2 → G1)',start:'G2',sx:4.86,sy:-0.9,syaw:1.57,goal:'G1',gx:5.39,gy:0.86,cond:'none',gap:'',note:'Place at G2 facing North (+90°), wide open bay (~2.06 m); add 1 center box for dual-lane test'},
+ {id:'R2',tag:'dual_gap',label:'R2 — Dual-Gap (G3 → G1)',start:'G3',sx:2.8,sy:0.82,syaw:0.0,goal:'G1',gx:5.39,gy:0.86,cond:'gap',gap:'40',note:'2 alternative paths: tight upper ~40 cm gap (3.19 m) vs wide lower bypass (3.50 m)'},
+ {id:'R3',tag:'corner',label:'R3 — Corner (S3 → G3)',start:'S3',sx:5.09,sy:0.05,syaw:3.14,goal:'G3',gx:2.8,gy:0.82,cond:'none',gap:'',note:'Place at S3 facing West (180°), ~90° corner turn into middle bay (~2.59 m)'},
+ {id:'R4',tag:'uturn',label:'R4 — U-turn 3pt (G1 → G5 → G2)',start:'G1',sx:5.39,sy:0.86,syaw:-2.8,via:'G5',vx:3.03,vy:-0.01,goal:'G2',gx:4.86,gy:-0.9,cond:'none',gap:'',note:'3-point U-turn: Place at G1 facing SW, drives via G5 (180° loop) → G2 (~5.27 m)'},
+ {id:'R5',tag:'clutter',label:'R5 — Clutter (S1 → G1)',start:'S1',sx:0.09,sy:0.01,syaw:0.0,goal:'G1',gx:5.39,gy:0.86,cond:'static_unmapped',gap:'',note:'Place at S1 + place 1–2 unmapped boxes in open bays (~5.71 m)'},
+ {id:'R6',tag:'wall',label:'R6 — Along Wall (G4 → W1)',start:'G4',sx:-0.22,sy:-0.61,syaw:1.57,goal:'W1',gx:0.09,gy:1.18,cond:'none',gap:'',note:'Place at G4 facing North (+90°), hugs West wall → W1 (~1.77 m)'},
+ {id:'R7',tag:'door',label:'R7 — Narrow 35cm (S2 → G2)',start:'S2',sx:1.39,sy:0.29,syaw:-0.5,goal:'G2',gx:4.86,gy:-0.9,cond:'gap',gap:'35',note:'Place at S2 facing SE, through 35 cm gap → G2 (~4.12 m)'},
+ {id:'R8',tag:'diagonal',label:'R8 — Diagonal (G4 → G3)',start:'G4',sx:-0.22,sy:-0.61,syaw:0.5,goal:'G3',gx:2.8,gy:0.82,cond:'none',gap:'',note:'Place at G4 facing NE, diagonal SW→NE across bay & doorway → G3 (~3.78 m)'},
+ {id:'H1',tag:'heldout_cross',label:'H1 — Held-out Cross (S1 → G3)',start:'S1',sx:0.09,sy:0.01,syaw:0.2,goal:'G3',gx:2.8,gy:0.82,cond:'none',gap:'',note:'HELD-OUT selector test route: S1 → G3'},
+ {id:'H2',tag:'heldout_long',label:'H2 — Held-out Gap (S2 → W1)',start:'S2',sx:1.39,sy:0.29,syaw:2.6,goal:'W1',gx:0.09,gy:1.18,cond:'gap',gap:'40',note:'HELD-OUT selector test route: S2 → W1 with 40 cm gap'}
 ];
 let activeRoute=null,viaPt=null,pickingVia=false;
 function drawRoutePin(x,y,fill,tag){
@@ -427,21 +435,34 @@ $('freezeBtn').onclick=async()=>{const next=!L.tune_frozen;const r=await post('/
  const cb=document.createElement('input');cb.type='checkbox';cb.className='qr';cb.value=rid;cb.checked=['R1','R2','R3','R5','R7'].includes(rid);cb.style.width='auto';
  lb.appendChild(cb);lb.appendChild(document.createTextNode(rid));$('qRoutes').appendChild(lb);
 });
+[['selector','Selector'],['GridBased','A*'],['Dijkstra','Dijkstra'],['ThetaStar','Theta*'],['HybridAStar','Hybrid A*'],['RRT','RRT'],['RRTStar','RRT*']].forEach(([v,t])=>{
+ const lb=document.createElement('label');lb.style.cssText='display:inline-flex;align-items:center;gap:3px;margin:0';
+ const cb=document.createElement('input');cb.type='checkbox';cb.className='qm';cb.value=v;cb.checked=v!=='selector';cb.style.width='auto';
+ lb.appendChild(cb);lb.appendChild(document.createTextNode(t));$('qModes').appendChild(lb);
+});
+[['none','C0 none'],['static_unmapped','C1 box on path'],['gap','C2 narrow gap'],['moving_obstacle','C3 moving']].forEach(([v,t])=>{
+ const lb=document.createElement('label');lb.style.cssText='display:inline-flex;align-items:center;gap:3px;margin:0';
+ const cb=document.createElement('input');cb.type='checkbox';cb.className='qc';cb.value=v;cb.checked=v!=='moving_obstacle';cb.style.width='auto';
+ lb.appendChild(cb);lb.appendChild(document.createTextNode(t));$('qConds').appendChild(lb);
+});
 function loadQueueItem(it){
  if(!it)return say('Queue complete!');
  if(goalLocked){goalLocked=false;try{localStorage.setItem('goal_locked','0')}catch(ex){}}
  $('routeSel').value=it.route;$('routeSel').onchange();
- $('mode').value=it.mode;if(activeRoute)setAutoBatch();
- $('qNext').textContent=`Loaded: ${it.route} · ${NAME[it.mode]||it.mode}`;
+ $('mode').value=it.mode;if(it.condition)$('cond').value=it.condition;$('gapCm').value=it.condition==='gap'?(it.gap_cm||''):'';if(activeRoute)setAutoBatch();
+ const CN={none:'C0 none',static_unmapped:'C1 box',gap:'C2 gap',moving_obstacle:'C3 moving'};
+ $('qNext').textContent=`Loaded: ${it.route} · ${NAME[it.mode]||it.mode} · ${CN[it.condition]||it.condition}${it.condition==='gap'&&it.gap_cm?' '+it.gap_cm+' cm':''}`;
 }
 $('qMakeBtn').onclick=async()=>{
  const routes=[...document.querySelectorAll('.qr:checked')].map(x=>x.value);
- const modes=['selector','GridBased','Dijkstra','ThetaStar','HybridAStar','RRT','RRTStar'];
+ const modes=[...document.querySelectorAll('.qm:checked')].map(x=>x.value);
+ const conditions=[...document.querySelectorAll('.qc:checked')].map(x=>x.value);
+ if(!modes.length||!conditions.length)return say('Tick at least one planner and one condition.',1);
  const allowPilot=$('qPilot').checked;
  const reps=Math.max(allowPilot?1:5,parseInt($('qReps').value||'5',10));
  $('qReps').value=reps;
  const seedVal=$('qSeed').value.trim();
- const r=await post('/lab/queue',{routes,modes,reps,allow_pilot:allowPilot,seed:seedVal?parseInt(seedVal,10):null});
+ const r=await post('/lab/queue',{routes,modes,conditions,gap_cm:$('qGap').value,block_by_condition:$('qBlock').value==='1',reps,allow_pilot:allowPilot,seed:seedVal?parseInt(seedVal,10):null});
  say(r.message,!r.ok);await poll();if(r.ok&&L.queue&&L.queue.next_item)loadQueueItem(L.queue.next_item);
 };
 $('qLoadBtn').onclick=()=>{if(L.queue&&L.queue.next_item)loadQueueItem(L.queue.next_item);else say('No queued run remaining.',1);};

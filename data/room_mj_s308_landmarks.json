@@ -1,0 +1,146 @@
+{
+ "source_map": "room_map_s308 (origin -1.763,-1.574)",
+ "target_map": "room_mj_s308 (origin -0.986,-3.272)",
+ "transform": {
+  "theta_deg": -1.5,
+  "tx": 0.65,
+  "ty": -0.35
+ },
+ "wall_match_score": 0.918,
+ "note": "Estimated from permanent walls. Verify G1, G2 physically with robot at tape marks before use.",
+ "landmarks": {
+  "G1": {
+   "old": [
+    4.75,
+    1.34
+   ],
+   "new": [
+    5.433,
+    0.865
+   ]
+  },
+  "G2": {
+   "old": [
+    4.24,
+    -0.49
+   ],
+   "new": [
+    4.876,
+    -0.951
+   ]
+  },
+  "G3": {
+   "old": [
+    2.11,
+    1.15
+   ],
+   "new": [
+    2.789,
+    0.744
+   ]
+  },
+  "G4": {
+   "old": [
+    -0.9,
+    -0.23
+   ],
+   "new": [
+    -0.256,
+    -0.556
+   ]
+  },
+  "G5": {
+   "old": [
+    2.24,
+    0.45
+   ],
+   "new": [
+    2.901,
+    0.041
+   ]
+  },
+  "W1": {
+   "old": [
+    -0.95,
+    1.5
+   ],
+   "new": [
+    -0.26,
+    1.174
+   ]
+  },
+  "S1": {
+   "old": [
+    -0.52,
+    0.33
+   ],
+   "new": [
+    0.139,
+    -0.007
+   ]
+  },
+  "S2": {
+   "old": [
+    0.66,
+    0.77
+   ],
+   "new": [
+    1.33,
+    0.402
+   ]
+  },
+  "S3": {
+   "old": [
+    4.42,
+    0.43
+   ],
+   "new": [
+    5.08,
+    -0.036
+   ]
+  }
+ },
+ "user_measured": {
+  "G1": [
+   5.39,
+   0.86
+  ],
+  "G2": [
+   4.86,
+   -0.9
+  ],
+  "G3": [
+   2.8,
+   0.82
+  ],
+  "G4": [
+   -0.22,
+   -0.61
+  ],
+  "G5": [
+   3.03,
+   -0.01
+  ],
+  "W1": [
+   0.09,
+   1.18
+  ],
+  "S1": [
+   0.09,
+   0.01
+  ],
+  "S2": [
+   1.39,
+   0.29
+  ],
+  "S3": [
+   5.09,
+   0.05
+  ]
+ },
+ "box_B1_for_R2_gap": [
+  4.1,
+  0.37
+ ],
+ "box_B1_note": "Box centre 0.37 m; chair/obstacle south edge at y~0.87 (map). 40 cm clear gap between box north edge (0.47) and obstacle (0.87). Verify with tape."
+}
