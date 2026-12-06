@@ -1,0 +1,5 @@
+session_id,trial_id,ros_time,wall_time,mode,route,reason
+sess_20261206_052542,20261206_074051,1796560851.139576,2026-12-06T07:53:19.983-05:00,ThetaStar,R2: G3->G1,operator_abort
+sess_20261206_075050,20261206_112244,1796574164.517228,2026-12-06T11:26:34.114-05:00,GridBased,R1: G2->G1,operator_abort
+sess_20261206_075050,20261206_130819,1796580499.46037,2026-12-06T13:10:39.813-05:00,HybridAStar,R1: G2->G1,retry of trial3 interrupted by operator; nav2 fail amcl_err 165cm likely bad localization
+sess_20261206_075050,20261206_131736,1796581056.829144,2026-12-06T13:18:54.528-05:00,HybridAStar,R1: G2->G1,"R1 HybridAStar gap: stopped by operator at 44s, stall 23s, 18 recoveries, min laser 0.12m; operator asked rerun, reason for stop not confirmed (possible planner failure at gap)"

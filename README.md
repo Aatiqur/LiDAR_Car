@@ -6,6 +6,28 @@
 
 ---
 
+## 0. Current Status and Resume Point (updated 2026-12-07 00:50)
+
+> Note: route definitions in sections 4-5 below are from the older `room_map_s308` plan. The current data uses map `room_mj_s308` with R1 = G2 (4.86, -0.90) -> G1 (5.39, 0.86) and R2 = G3 (2.80, 0.82) -> G1.
+
+**Done**
+- Pilot: R1, A*, 15/15 success (C0/C1/C2 x 5), saved in [`data/sessions/2026-12-06_pilot_R1_Astar/`](./data/sessions/2026-12-06_pilot_R1_Astar/README.md). Blocked by planner, so pilot only (not for IPS).
+- Phase A started: 180-trial randomized queue (R1, R2 x C0/C1/C2 x 6 planners x 5 reps, seed 42). Queue at **6/180**; 5 valid saved trials + 3 void. Details in [`data/sessions/2026-12-06_PhaseA_part1/`](./data/sessions/2026-12-06_PhaseA_part1/README.md).
+
+**Open problems (fix before collecting more)**
+1. An object near G2 made the robot's start cell lethal in the costmap; every planner failed with "start occupied". Tonight's Hybrid A* failures may come from this, not from the planner.
+2. R2 gap setup lets the robot drive around B1; R2 gap trials 1, 2, 4 need redoing.
+3. R2 C1 box position not yet defined.
+
+**Next**
+1. Clear the area around G2, check the start cell cost, redo trial 6 (R1 Hybrid A* gap).
+2. Review Hybrid A* start costmaps; mark setup faults void, planner faults fail.
+3. Block every bypass around B1, then redo the R2 gap trials.
+4. Continue the queue from pos 6 (next: R1 RRT gap). Back up after every session.
+5. After Phase A: fit the selector, freeze it, then Phase B on test routes (R3-R5, up to R8).
+
+---
+
 ## 1. Project & Paper Overview
 
 Low-cost differential-drive mobile robots can compute collision-free global paths in milliseconds in ROS 2 Nav2, yet frequently stall, oscillate, trigger excessive recovery behaviors, or lose localization when executing those plans in narrow indoor spaces. Rather than evaluating algorithms only in simulation, this project builds a real-robot testbed and an **interpretable online execution-risk-aware planner selection & localization-recovery framework**.
