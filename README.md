@@ -6,25 +6,43 @@
 
 ---
 
-## 0. Current Status and Resume Point (updated 2026-12-07 00:50)
+## 0. Current Status and Resume Point (updated 2026-12-12 04:00)
 
-> Note: route definitions in sections 4-5 below are from the older `room_map_s308` plan. The current data uses map `room_mj_s308` with R1 = G2 (4.86, -0.90) -> G1 (5.39, 0.86) and R2 = G3 (2.80, 0.82) -> G1.
+> Note: route definitions in sections 4-5 below are from the older `room_map_s308` plan. The current data uses map `room_mj_s308` (7 phantom cells near G2 removed on 2026-12-09; original kept as `room_mj_s308_orig_20261209`) with R1 = G2 (4.86, -0.90) -> G1 (5.39, 0.86) and R2 = G3 (2.80, 0.82) -> G1.
 
-**Done**
-- Pilot: R1, A*, 15/15 success (C0/C1/C2 x 5), saved in [`data/sessions/2026-12-06_pilot_R1_Astar/`](./data/sessions/2026-12-06_pilot_R1_Astar/README.md). Blocked by planner, so pilot only (not for IPS).
-- Phase A started: 180-trial randomized queue (R1, R2 x C0/C1/C2 x 6 planners x 5 reps, seed 42). Queue at **6/180**; 5 valid saved trials + 3 void. Details in [`data/sessions/2026-12-06_PhaseA_part1/`](./data/sessions/2026-12-06_PhaseA_part1/README.md).
+### Phase A progress: 90 / 180 runs
 
-**Open problems (fix before collecting more)**
-1. An object near G2 made the robot's start cell lethal in the costmap; every planner failed with "start occupied". Tonight's Hybrid A* failures may come from this, not from the planner.
-2. R2 gap setup lets the robot drive around B1; R2 gap trials 1, 2, 4 need redoing.
-3. R2 C1 box position not yet defined.
+| Set | Condition | Runs | Result | Data folder |
+|---|---|---|---|---|
+| 1 | gap 40 cm | 30/30 | 29 success, 1 fail | [`2026-12-09_PhaseA_Set1`](./data/sessions/2026-12-09_PhaseA_Set1/README.md) |
+| 2 | gap 40 cm | 30/30 | 29 success, 1 fail | [`2026-12-11_PhaseA_Set2`](./data/sessions/2026-12-11_PhaseA_Set2/README.md) |
+| 3 | none (no obstacle) | 30/30 | 30 success | [`2026-12-12_PhaseA_Set3`](./data/sessions/2026-12-12_PhaseA_Set3/README.md) |
+| 4 | none (no obstacle) | 0/30 | - | next |
+| 5 | static unmapped box | 0/30 | - | needs R2 box position |
+| 6 | static unmapped box | 0/30 | - | |
 
-**Next**
-1. Clear the area around G2, check the start cell cost, redo trial 6 (R1 Hybrid A* gap).
-2. Review Hybrid A* start costmaps; mark setup faults void, planner faults fail.
-3. Block every bypass around B1, then redo the R2 gap trials.
-4. Continue the queue from pos 6 (next: R1 RRT gap). Back up after every session.
-5. After Phase A: fit the selector, freeze it, then Phase B on test routes (R3-R5, up to R8).
+- Gap condition complete (Sets 1+2): 5 runs per route x planner.
+- Other data: pilot R1 A* 15/15 ([`2026-12-06_pilot_R1_Astar`](./data/sessions/2026-12-06_pilot_R1_Astar/README.md), pilot only, not for IPS); first Phase A try ([`2026-12-06_PhaseA_part1`](./data/sessions/2026-12-06_PhaseA_part1/README.md), renamed `PhaseA_try1`, not used); first Set 2 try (13 runs, batch `PhaseA_S2_try1_20261211` on the Pi, not used).
+- Zips for sharing: `data/exports/PhaseA_Set1_2026-12-09.zip`, `data/exports/PhaseA_Set2_2026-12-11.zip`.
+- Pi archives: `~/paper_data/archives/PhaseA_Set2_complete_*.tar.gz`, `PhaseA_Set3_complete_*.tar.gz`.
+
+### How data is collected now
+Phase A set dashboard on `/lab` (right column, "Phase A run"): pick Set (1-6) and Run (1-30) -> setup note (start, end, gaps, robot front "facing G1") -> battery V -> START. START localizes (whole map), checks pose (<= 0.25 m, <= 20 deg) and start-cell cost (< 99), drives with the run's fixed planner and confirms it on `planner_selector`. Plan = fixed copy of the seed-42 queue (`~/paper_data/phasea_plan.json`); run log `~/paper_data/phasea_runs.json`. Saved runs can be deleted (kept as VOID) from the right sidebar.
+
+Pi address changes with the Wi-Fi network: use `http://shourv-pi.local:8080/lab` or check `hostname -I` (last: 10.161.138.182). Launch: `ROBOT_MAP=/home/shourv/maps/room_mj_s308.yaml nohup bash ~/robot_web/start_all.sh 4.84 -0.94 1.5708 > /tmp/start_all.log 2>&1 &`
+
+### Open issues (for the paper)
+1. **Discarded attempts** ("operator_abort"): Set 1: 10, Set 2: 12, Set 3: 2. Reasons not recorded; mostly Hybrid A* and RRT*. If they were robot problems they should count as failures.
+2. **Battery pack changed between sets**: S1-R01/R02/R04 ~14.6 V; rest of Set 1 2S LiPo 6.8-8.3 V; Sets 2-3 ~10.4-12.3 V. PWM rescaled per run; use battery voltage as a covariate, keep one pack from now on. Low battery caused Pi power loss/reboots on 2026-12-09/10.
+3. **Through/around** filled in afterwards for 14 Set 1 runs; S2-R07, S2-R08 blank; Set 3 uses notes ("predefined path" / "did not follow the predefined path", S3-R01).
+4. All runs so far are under session `sess_20261206_075050`; start a new session + 4 checks.
+5. R2 static-box (C1) position not yet defined (needed for Sets 5-6).
+
+### Next
+1. Set 4 (same no-obstacle layout). New session + checks first; same battery pack; save every run.
+2. Define the R2 box position, then Sets 5-6.
+3. Back up after every set (Pi archive + Mac session folder).
+4. After Phase A: fit the selector on Phase A data, freeze it, then Phase B on test routes (R3-R5, up to R8).
 
 ---
 
