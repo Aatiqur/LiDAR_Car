@@ -31,6 +31,9 @@ Start pose spread: R1 x 4.79-4.89, y -0.99 to -0.90, yaw 84-92 deg; R2 x 2.68-2.
 Battery before 10.39-11.59 V (same ~11-12 V pack as Set 2), lowest after 10.31 V.
 All runs: complete files, planner confirmed. Session still `sess_20261206_075050`.
 
+## Meaning of the path field (Sets 3-6)
+"predefined path" = the robot drove along the planned path that the dashboard showed when START was pressed (the path of the run's planner). "did not follow predefined path" = the robot left that planned path during the run (e.g. replanned and took a different way). Judged by the operator watching the dashboard; the planned path (paths/<id>.json, chosen candidate) and the driven path (driven_path) are both logged, so it can be checked objectively.
+
 ## Files
 | Path | What |
 |---|---|

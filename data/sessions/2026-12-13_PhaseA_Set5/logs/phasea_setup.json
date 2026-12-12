@@ -1,0 +1,21 @@
+{
+ "gap": {
+  "R1 boxes": "two boxes at (4.82, -0.02) and (5.42, -0.02)",
+  "Gap between the R1 boxes": "open (40 cm)",
+  "B1-chair gap": "open (40 cm, tape-measured)",
+  "Way around the other side of B1": "closed"
+ },
+ "none": {
+  "R1 boxes": "removed",
+  "Gap between the R1 boxes": "no boxes",
+  "B1-chair gap": "B1 removed, open",
+  "Way around the other side of B1": "B1 removed, open"
+ },
+ "static_unmapped": {
+  "R1 box": "one box at (5.12, -0.02), on the R1 path (same box as the pilot C1)",
+  "R2 box": "one box at (3.90, 0.10), on the R2 path: from G3 go 1.10 m toward G1, then 0.72 m to the right",
+  "Gap between the R1 boxes": "not used (single box)",
+  "B1-chair gap": "B1 removed",
+  "Way around the other side of B1": "boards removed, open"
+ }
+}
