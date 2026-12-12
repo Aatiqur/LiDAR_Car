@@ -25,7 +25,7 @@ Set 3 of 6 of the Phase A training data (runs 61-90 of 180). Copied from the Pi 
 | R2 | Theta* | 2/2 |
 (Set 4 completes 5 per route x planner for the no-obstacle condition.)
 
-Path notes: "predefined path" for 29 runs; **S3-R01 (R2 Dijkstra): "did not follow the predefined path (wrong gap)"**. The through/around field is blank for all Set 3 runs (no gap in this condition); for S3-R01..R03 it was cleared on 2026-12-12 after being entered as "through" by mistake.
+Path field (set 2026-12-12): **"predefined path" for 29 runs; S3-R01 (R2 Dijkstra): "did not follow predefined path"** (wrong gap). Notes say the same. For S3-R01..R03 the field was first entered as "through" by mistake and corrected.
 
 Start pose spread: R1 x 4.79-4.89, y -0.99 to -0.90, yaw 84-92 deg; R2 x 2.68-2.78, y 0.80-0.86, yaw -3 to 1 deg.
 Battery before 10.39-11.59 V (same ~11-12 V pack as Set 2), lowest after 10.31 V.

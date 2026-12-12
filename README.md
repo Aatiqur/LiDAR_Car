@@ -6,25 +6,25 @@
 
 ---
 
-## 0. Current Status and Resume Point (updated 2026-12-12 04:00)
+## 0. Current Status and Resume Point (updated 2026-12-12 20:10)
 
 > Note: route definitions in sections 4-5 below are from the older `room_map_s308` plan. The current data uses map `room_mj_s308` (7 phantom cells near G2 removed on 2026-12-09; original kept as `room_mj_s308_orig_20261209`) with R1 = G2 (4.86, -0.90) -> G1 (5.39, 0.86) and R2 = G3 (2.80, 0.82) -> G1.
 
-### Phase A progress: 90 / 180 runs
+### Phase A progress: 120 / 180 runs
 
 | Set | Condition | Runs | Result | Data folder |
 |---|---|---|---|---|
 | 1 | gap 40 cm | 30/30 | 29 success, 1 fail | [`2026-12-09_PhaseA_Set1`](./data/sessions/2026-12-09_PhaseA_Set1/README.md) |
 | 2 | gap 40 cm | 30/30 | 29 success, 1 fail | [`2026-12-11_PhaseA_Set2`](./data/sessions/2026-12-11_PhaseA_Set2/README.md) |
 | 3 | none (no obstacle) | 30/30 | 30 success | [`2026-12-12_PhaseA_Set3`](./data/sessions/2026-12-12_PhaseA_Set3/README.md) |
-| 4 | none (no obstacle) | 0/30 | - | next |
-| 5 | static unmapped box | 0/30 | - | needs R2 box position |
+| 4 | none (no obstacle) | 30/30 | 30 success | [`2026-12-12_PhaseA_Set4`](./data/sessions/2026-12-12_PhaseA_Set4/README.md) |
+| 5 | static unmapped box | 0/30 | - | next (boxes at (5.12,-0.02) and (3.90,0.10)) |
 | 6 | static unmapped box | 0/30 | - | |
 
-- Gap condition complete (Sets 1+2): 5 runs per route x planner.
+- Gap condition complete (Sets 1+2) and no-obstacle condition complete (Sets 3+4): 5 runs per route x planner each.
 - Other data: pilot R1 A* 15/15 ([`2026-12-06_pilot_R1_Astar`](./data/sessions/2026-12-06_pilot_R1_Astar/README.md), pilot only, not for IPS); first Phase A try ([`2026-12-06_PhaseA_part1`](./data/sessions/2026-12-06_PhaseA_part1/README.md), renamed `PhaseA_try1`, not used); first Set 2 try (13 runs, batch `PhaseA_S2_try1_20261211` on the Pi, not used).
 - Zips for sharing: `data/exports/PhaseA_Set1_2026-12-09.zip`, `data/exports/PhaseA_Set2_2026-12-11.zip`.
-- Pi archives: `~/paper_data/archives/PhaseA_Set2_complete_*.tar.gz`, `PhaseA_Set3_complete_*.tar.gz`.
+- Pi archives: `~/paper_data/archives/PhaseA_Set2_complete_*.tar.gz`, `PhaseA_Set3_complete_*.tar.gz`, `PhaseA_Set4_complete_*.tar.gz`.
 
 ### How data is collected now
 Phase A set dashboard on `/lab` (right column, "Phase A run"): pick Set (1-6) and Run (1-30) -> setup note (start, end, gaps, robot front "facing G1") -> battery V -> START. START localizes (whole map), checks pose (<= 0.25 m, <= 20 deg) and start-cell cost (< 99), drives with the run's fixed planner and confirms it on `planner_selector`. Plan = fixed copy of the seed-42 queue (`~/paper_data/phasea_plan.json`); run log `~/paper_data/phasea_runs.json`. Saved runs can be deleted (kept as VOID) from the right sidebar.
@@ -34,13 +34,12 @@ Pi address changes with the Wi-Fi network: use `http://shourv-pi.local:8080/lab`
 ### Open issues (for the paper)
 1. **Discarded attempts** ("operator_abort"): Set 1: 10, Set 2: 12, Set 3: 2. Reasons not recorded; mostly Hybrid A* and RRT*. If they were robot problems they should count as failures.
 2. **Battery pack changed between sets**: S1-R01/R02/R04 ~14.6 V; rest of Set 1 2S LiPo 6.8-8.3 V; Sets 2-3 ~10.4-12.3 V. PWM rescaled per run; use battery voltage as a covariate, keep one pack from now on. Low battery caused Pi power loss/reboots on 2026-12-09/10.
-3. **Through/around** filled in afterwards for 14 Set 1 runs; S2-R07, S2-R08 blank; Set 3 uses notes ("predefined path" / "did not follow the predefined path", S3-R01).
+3. **Through/around** filled in afterwards for 14 Set 1 runs; S2-R07, S2-R08 blank; Sets 3-4 path field: "predefined path" (S3-R01: "did not follow predefined path"). S4-R22..R25 battery values corrected 11.2x -> 11.3x.
 4. All runs so far are under session `sess_20261206_075050`; start a new session + 4 checks.
-5. R2 static-box (C1) position not yet defined (needed for Sets 5-6).
+5. C1 (static unmapped box) layout for Sets 5-6, set 2026-12-12: R1 box at (5.12, -0.02); R2 box at (3.90, 0.10) (on the median R2 driven path from Sets 3-4, ~0.6 m free on both sides). Both boxes stay in place for all 60 runs.
 
 ### Next
-1. Set 4 (same no-obstacle layout). New session + checks first; same battery pack; save every run.
-2. Define the R2 box position, then Sets 5-6.
+1. Sets 5-6 (static unmapped box: R1 box (5.12,-0.02), R2 box (3.90,0.10)). New session + checks first; same battery pack; save every run.
 3. Back up after every set (Pi archive + Mac session folder).
 4. After Phase A: fit the selector on Phase A data, freeze it, then Phase B on test routes (R3-R5, up to R8).
 

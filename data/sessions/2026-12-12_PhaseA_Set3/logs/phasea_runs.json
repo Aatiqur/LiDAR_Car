@@ -1,1 +1,1455 @@
-{"runs": {"S1-R01": [{"trial_id": "20261207_042527", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-07T04:26:34.885-05:00", "source": "dashboard"}], "S1-R02": [{"trial_id": "20261207_042839", "result": "discarded", "note": "operator_abort", "wall": "2026-12-07T04:29:56.181-05:00", "source": "dashboard"}, {"trial_id": "20261207_043010", "result": "discarded", "note": "operator_abort", "wall": "2026-12-07T04:30:42.012-05:00", "source": "dashboard"}, {"trial_id": "20261207_043205", "result": "discarded", "note": "operator_abort", "wall": "2026-12-07T04:33:15.575-05:00", "source": "dashboard"}, {"trial_id": "20261207_043349", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-07T04:35:52.181-05:00", "source": "dashboard"}], "S1-R04": [{"trial_id": "20261207_044646", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-07T04:49:12.623-05:00", "source": "dashboard"}], "S1-R03": [{"trial_id": "20261209_044146", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T04:42:35.711-05:00", "source": "dashboard"}, {"trial_id": "20261209_044342", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T04:44:44.524-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R05": [{"trial_id": "20261209_044527", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-09T04:46:31.019-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R06": [{"trial_id": "20261209_044706", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T04:47:38.432-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R07": [{"trial_id": "20261209_044835", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T04:51:32.436-05:00", "source": "dashboard"}, {"trial_id": "20261209_045139", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-09T04:53:47.420-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R08": [{"trial_id": "20261209_045532", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-09T04:56:37.282-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R09": [{"trial_id": "20261209_045726", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T04:58:31.712-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R10": [{"trial_id": "20261209_045940", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-09T05:01:20.678-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R11": [{"trial_id": "20261209_050241", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-09T05:04:20.342-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R12": [{"trial_id": "20261209_050606", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-09T05:08:16.724-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R13": [{"trial_id": "20261209_050923", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-09T05:10:33.781-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R14": [{"trial_id": "20261209_051119", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T05:14:23.221-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R15": [{"trial_id": "20261209_051624", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T05:17:49.199-05:00", "source": "dashboard"}], "S1-R16": [{"trial_id": "20261209_052618", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-09T05:28:22.277-05:00", "source": "dashboard"}], "S1-R17": [{"trial_id": "20261209_052938", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T05:31:14.794-05:00", "source": "dashboard"}, {"trial_id": "20261209_053147", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T05:33:15.253-05:00", "source": "dashboard"}], "S1-R18": [{"trial_id": "20261209_053354", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T05:36:38.820-05:00", "source": "dashboard"}, {"trial_id": "20261209_092411", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T09:25:43.201-05:00", "source": "dashboard"}], "S1-R20": [{"trial_id": "20261209_053744", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T05:38:35.727-05:00", "source": "dashboard", "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"}], "S1-R19": [{"trial_id": "20261209_092626", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T09:26:58.209-05:00", "source": "dashboard"}, {"trial_id": "20261209_092715", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T09:27:47.477-05:00", "source": "dashboard"}, {"trial_id": "20261209_092754", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T09:29:32.831-05:00", "source": "dashboard"}], "S1-R21": [{"trial_id": "20261209_093027", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T09:32:10.552-05:00", "source": "dashboard"}], "S1-R22": [{"trial_id": "20261209_093330", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-09T09:34:43.091-05:00", "source": "dashboard"}], "S1-R23": [{"trial_id": "20261209_093604", "result": "fail", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T09:40:06.381-05:00", "source": "dashboard"}], "S1-R24": [{"trial_id": "20261209_094101", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-09T09:42:13.404-05:00", "source": "dashboard"}], "S1-R25": [{"trial_id": "20261209_094302", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T09:44:05.341-05:00", "source": "dashboard"}], "S1-R26": [{"trial_id": "20261209_131221", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-09T13:13:54.917-05:00", "source": "dashboard"}], "S1-R27": [{"trial_id": "20261209_131437", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-09T13:15:42.386-05:00", "source": "dashboard"}], "S1-R28": [{"trial_id": "20261209_131630", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-09T13:18:01.302-05:00", "source": "dashboard"}], "S1-R29": [{"trial_id": "20261209_131835", "result": "discarded", "note": "operator_abort", "wall": "2026-12-09T13:19:25.234-05:00", "source": "dashboard"}, {"trial_id": "20261209_132032", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-09T13:21:58.620-05:00", "source": "dashboard"}], "S1-R30": [{"trial_id": "20261209_132222", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-09T13:24:13.531-05:00", "source": "dashboard"}], "S2-R01": [{"trial_id": "20261211_125545", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T12:56:48.480-05:00", "source": "dashboard"}, {"trial_id": "20261211_125716", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T12:58:15.369-05:00", "source": "dashboard"}], "S2-R02": [{"trial_id": "20261211_125857", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:00:10.304-05:00", "source": "dashboard"}], "S2-R03": [{"trial_id": "20261211_130031", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:01:21.004-05:00", "source": "dashboard"}, {"trial_id": "20261211_130155", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T13:03:17.420-05:00", "source": "dashboard"}], "S2-R04": [{"trial_id": "20261211_130358", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:05:19.411-05:00", "source": "dashboard"}], "S2-R05": [{"trial_id": "20261211_130555", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:06:44.636-05:00", "source": "dashboard"}, {"trial_id": "20261211_130711", "result": "fail", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T13:10:58.894-05:00", "source": "dashboard"}], "S2-R06": [{"trial_id": "20261211_131137", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:13:20.478-05:00", "source": "dashboard"}], "S2-R07": [{"trial_id": "20261211_131349", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T13:15:04.275-05:00", "source": "dashboard"}], "S2-R08": [{"trial_id": "20261211_131557", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:17:31.883-05:00", "source": "dashboard"}, {"trial_id": "20261211_131809", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:19:08.700-05:00", "source": "dashboard"}], "S2-R09": [{"trial_id": "20261211_132006", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:21:04.384-05:00", "source": "dashboard"}], "S2-R10": [{"trial_id": "20261211_132159", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:23:11.717-05:00", "source": "dashboard"}, {"trial_id": "20261211_132354", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:25:19.031-05:00", "source": "dashboard"}, {"trial_id": "20261211_132611", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T13:36:31.474-05:00", "source": "dashboard"}], "S2-R11": [{"trial_id": "20261211_133712", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T13:39:06.080-05:00", "source": "dashboard"}], "S2-R12": [{"trial_id": "20261211_133923", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T13:40:24.584-05:00", "source": "dashboard"}], "S2-R13": [{"trial_id": "20261211_134039", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:41:53.023-05:00", "source": "dashboard"}], "S2-R14": [{"trial_id": "20261211_134208", "result": "success", "passage": "around", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:43:17.617-05:00", "source": "dashboard"}], "S2-R15": [{"trial_id": "20261211_134337", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:44:21.566-05:00", "source": "dashboard"}, {"trial_id": "20261211_134518", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:46:08.166-05:00", "source": "dashboard"}], "S2-R16": [{"trial_id": "20261211_134624", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:47:44.499-05:00", "source": "dashboard"}, {"trial_id": "20261211_134752", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:48:45.327-05:00", "source": "dashboard"}], "S2-R17": [{"trial_id": "20261211_134858", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:50:29.311-05:00", "source": "dashboard"}], "S2-R18": [{"trial_id": "20261211_135109", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T13:52:28.326-05:00", "source": "dashboard"}], "S2-R19": [{"trial_id": "20261211_135242", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T13:53:28.094-05:00", "source": "dashboard"}], "S2-R20": [{"trial_id": "20261211_135343", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T13:54:41.761-05:00", "source": "dashboard"}], "S2-R21": [{"trial_id": "20261211_135457", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T13:56:02.315-05:00", "source": "dashboard"}], "S2-R22": [{"trial_id": "20261211_135620", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T13:56:36.522-05:00", "source": "dashboard"}, {"trial_id": "20261211_135702", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T13:57:57.747-05:00", "source": "dashboard"}], "S2-R23": [{"trial_id": "20261211_135815", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T14:00:00.831-05:00", "source": "dashboard"}], "S2-R24": [{"trial_id": "20261211_140019", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T14:01:20.223-05:00", "source": "dashboard"}], "S2-R25": [{"trial_id": "20261211_140139", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T14:02:53.655-05:00", "source": "dashboard"}], "S2-R26": [{"trial_id": "20261211_140311", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T14:04:14.421-05:00", "source": "dashboard"}, {"trial_id": "20261211_140424", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T14:05:46.242-05:00", "source": "dashboard"}, {"trial_id": "20261211_141106", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T14:13:13.468-05:00", "source": "dashboard"}, {"trial_id": "20261211_141330", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T14:15:19.480-05:00", "source": "dashboard"}], "S2-R27": [{"trial_id": "20261211_141533", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T14:16:30.126-05:00", "source": "dashboard"}], "S2-R28": [{"trial_id": "20261211_141651", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T14:18:23.293-05:00", "source": "dashboard"}], "S2-R29": [{"trial_id": "20261211_141908", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T14:20:49.085-05:00", "source": "dashboard"}], "S2-R30": [{"trial_id": "20261211_142104", "result": "success", "passage": "through", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T14:22:10.217-05:00", "source": "dashboard"}], "S3-R01": [{"trial_id": "20261211_155903", "result": "success", "passage": "", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T16:00:28.375-05:00", "source": "dashboard", "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)"}], "S3-R02": [{"trial_id": "20261211_160134", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:03:21.225-05:00", "source": "dashboard", "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)"}], "S3-R03": [{"trial_id": "20261211_160339", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:04:52.933-05:00", "source": "dashboard", "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)"}], "S3-R04": [{"trial_id": "20261211_160510", "result": "success", "passage": "", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T16:07:34.015-05:00", "source": "dashboard"}], "S3-R05": [{"trial_id": "20261211_161010", "result": "success", "passage": "", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T16:11:23.758-05:00", "source": "dashboard"}], "S3-R06": [{"trial_id": "20261211_161146", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:12:42.822-05:00", "source": "dashboard"}], "S3-R07": [{"trial_id": "20261211_161256", "result": "success", "passage": "", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T16:13:55.688-05:00", "source": "dashboard"}], "S3-R08": [{"trial_id": "20261211_161416", "result": "success", "passage": "", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T16:15:23.117-05:00", "source": "dashboard"}], "S3-R09": [{"trial_id": "20261211_161539", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:17:01.388-05:00", "source": "dashboard"}], "S3-R10": [{"trial_id": "20261211_161716", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T16:17:53.601-05:00", "source": "dashboard"}, {"trial_id": "20261211_161829", "result": "success", "passage": "", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T16:19:56.814-05:00", "source": "dashboard"}], "S3-R11": [{"trial_id": "20261211_162014", "result": "success", "passage": "", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T16:21:08.659-05:00", "source": "dashboard"}], "S3-R12": [{"trial_id": "20261211_162158", "result": "success", "passage": "", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-11T16:23:22.322-05:00", "source": "dashboard"}], "S3-R13": [{"trial_id": "20261211_162537", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:27:05.116-05:00", "source": "dashboard"}], "S3-R14": [{"trial_id": "20261211_162722", "result": "success", "passage": "", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T16:28:23.885-05:00", "source": "dashboard"}], "S3-R15": [{"trial_id": "20261211_162838", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:29:59.339-05:00", "source": "dashboard"}], "S3-R16": [{"trial_id": "20261211_163016", "result": "success", "passage": "", "planner": "HybridAStar", "planner_verified": true, "wall": "2026-12-11T16:31:29.480-05:00", "source": "dashboard"}], "S3-R17": [{"trial_id": "20261211_163149", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:33:03.220-05:00", "source": "dashboard"}], "S3-R18": [{"trial_id": "20261211_163319", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:34:45.194-05:00", "source": "dashboard"}], "S3-R19": [{"trial_id": "20261211_163501", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:36:11.946-05:00", "source": "dashboard"}], "S3-R20": [{"trial_id": "20261211_163636", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:37:30.947-05:00", "source": "dashboard"}], "S3-R21": [{"trial_id": "20261211_163748", "result": "success", "passage": "", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T16:38:56.928-05:00", "source": "dashboard"}], "S3-R22": [{"trial_id": "20261211_163919", "result": "success", "passage": "", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T16:40:31.000-05:00", "source": "dashboard"}], "S3-R23": [{"trial_id": "20261211_164124", "result": "success", "passage": "", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T16:43:05.027-05:00", "source": "dashboard"}], "S3-R24": [{"trial_id": "20261211_164323", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:44:43.438-05:00", "source": "dashboard"}], "S3-R25": [{"trial_id": "20261211_164522", "result": "success", "passage": "", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T16:46:36.299-05:00", "source": "dashboard"}], "S3-R26": [{"trial_id": "20261211_164653", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:48:12.027-05:00", "source": "dashboard"}], "S3-R27": [{"trial_id": "20261211_164827", "result": "success", "passage": "", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-11T16:49:36.786-05:00", "source": "dashboard"}], "S3-R28": [{"trial_id": "20261211_164952", "result": "success", "passage": "", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-11T16:51:01.075-05:00", "source": "dashboard"}], "S3-R29": [{"trial_id": "20261211_165127", "result": "success", "passage": "", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-11T16:52:25.956-05:00", "source": "dashboard"}], "S3-R30": [{"trial_id": "20261211_165241", "result": "discarded", "note": "operator_abort", "wall": "2026-12-11T16:53:38.866-05:00", "source": "dashboard"}, {"trial_id": "20261211_165420", "result": "success", "passage": "", "planner": "RRT", "planner_verified": true, "wall": "2026-12-11T16:55:12.222-05:00", "source": "dashboard"}]}, "flags": {}, "started": "2026-12-07T04:24:56.833-05:00", "generation": 2, "archived": {"S2_try1_20261211": {"S2-R01": [{"trial_id": "20261210_113302", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T11:34:15.046-05:00", "source": "dashboard"}, {"trial_id": "20261210_113429", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T11:35:34.440-05:00", "source": "dashboard"}, {"trial_id": "20261210_113548", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T11:37:14.293-05:00", "source": "dashboard"}, {"trial_id": "20261210_113749", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-10T11:39:15.993-05:00", "source": "dashboard"}], "S2-R02": [{"trial_id": "20261210_114016", "result": "success", "passage": "around", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-10T11:41:44.992-05:00", "source": "dashboard"}], "S2-R05": [{"trial_id": "20261210_120256", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-10T12:05:47.149-05:00", "source": "dashboard"}], "S2-R07": [{"trial_id": "20261210_120705", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T12:08:22.931-05:00", "source": "dashboard"}, {"trial_id": "20261210_143841", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T14:41:08.539-05:00", "source": "dashboard"}, {"trial_id": "20261210_150245", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-10T15:04:18.626-05:00", "source": "dashboard"}], "S2-R03": [{"trial_id": "20261210_144153", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T14:43:34.082-05:00", "source": "dashboard"}, {"trial_id": "20261210_144408", "result": "success", "passage": "through", "planner": "RRTStar", "planner_verified": true, "wall": "2026-12-10T14:45:10.399-05:00", "source": "dashboard"}], "S2-R04": [{"trial_id": "20261210_144549", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T14:47:18.603-05:00", "source": "dashboard"}, {"trial_id": "20261210_144801", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T14:49:12.276-05:00", "source": "dashboard"}, {"trial_id": "20261210_145637", "result": "success", "passage": "through", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-10T14:57:52.352-05:00", "source": "dashboard"}], "S2-R06": [{"trial_id": "20261210_145952", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-10T15:02:17.851-05:00", "source": "dashboard"}], "S2-R08": [{"trial_id": "20261210_150447", "result": "success", "passage": "around", "planner": "GridBased", "planner_verified": true, "wall": "2026-12-10T15:05:52.941-05:00", "source": "dashboard"}], "S2-R09": [{"trial_id": "20261210_150635", "result": "success", "passage": "", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-10T15:09:36.107-05:00", "source": "dashboard"}], "S2-R10": [{"trial_id": "20261210_151025", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:13:59.822-05:00", "source": "dashboard"}, {"trial_id": "20261210_151409", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:15:00.140-05:00", "source": "dashboard"}, {"trial_id": "20261210_151533", "result": "success", "passage": "through", "planner": "RRT", "planner_verified": true, "wall": "2026-12-10T15:16:45.927-05:00", "source": "dashboard"}], "S2-R11": [{"trial_id": "20261210_151748", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-10T15:19:41.161-05:00", "source": "dashboard"}], "S2-R12": [{"trial_id": "20261210_152023", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:21:56.513-05:00", "source": "dashboard"}, {"trial_id": "20261210_152238", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:23:39.554-05:00", "source": "dashboard"}, {"trial_id": "20261210_152412", "result": "success", "passage": "through", "planner": "ThetaStar", "planner_verified": true, "wall": "2026-12-10T15:25:59.151-05:00", "source": "dashboard"}], "S2-R13": [{"trial_id": "20261210_152629", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:27:46.012-05:00", "source": "dashboard"}, {"trial_id": "20261210_152816", "result": "discarded", "note": "operator_abort", "wall": "2026-12-10T15:30:11.194-05:00", "source": "dashboard"}, {"trial_id": "20261210_153019", "result": "success", "passage": "through", "planner": "Dijkstra", "planner_verified": true, "wall": "2026-12-10T15:31:39.297-05:00", "source": "dashboard"}]}}}
+{
+ "runs": {
+  "S1-R01": [
+   {
+    "trial_id": "20261207_042527",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-07T04:26:34.885-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R02": [
+   {
+    "trial_id": "20261207_042839",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-07T04:29:56.181-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261207_043010",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-07T04:30:42.012-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261207_043205",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-07T04:33:15.575-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261207_043349",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-07T04:35:52.181-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R04": [
+   {
+    "trial_id": "20261207_044646",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-07T04:49:12.623-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R03": [
+   {
+    "trial_id": "20261209_044146",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T04:42:35.711-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_044342",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:44:44.524-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R05": [
+   {
+    "trial_id": "20261209_044527",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:46:31.019-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R06": [
+   {
+    "trial_id": "20261209_044706",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:47:38.432-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R07": [
+   {
+    "trial_id": "20261209_044835",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T04:51:32.436-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_045139",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:53:47.420-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R08": [
+   {
+    "trial_id": "20261209_045532",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:56:37.282-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R09": [
+   {
+    "trial_id": "20261209_045726",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T04:58:31.712-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R10": [
+   {
+    "trial_id": "20261209_045940",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:01:20.678-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R11": [
+   {
+    "trial_id": "20261209_050241",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:04:20.342-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R12": [
+   {
+    "trial_id": "20261209_050606",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:08:16.724-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R13": [
+   {
+    "trial_id": "20261209_050923",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:10:33.781-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R14": [
+   {
+    "trial_id": "20261209_051119",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:14:23.221-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R15": [
+   {
+    "trial_id": "20261209_051624",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:17:49.199-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R16": [
+   {
+    "trial_id": "20261209_052618",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:28:22.277-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R17": [
+   {
+    "trial_id": "20261209_052938",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T05:31:14.794-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_053147",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:33:15.253-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R18": [
+   {
+    "trial_id": "20261209_053354",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T05:36:38.820-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_092411",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:25:43.201-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R20": [
+   {
+    "trial_id": "20261209_053744",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T05:38:35.727-05:00",
+    "source": "dashboard",
+    "passage_fixed": "set to through by operator 2026-12-09 (forgot dropdown)"
+   }
+  ],
+  "S1-R19": [
+   {
+    "trial_id": "20261209_092626",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T09:26:58.209-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_092715",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T09:27:47.477-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_092754",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:29:32.831-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R21": [
+   {
+    "trial_id": "20261209_093027",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:32:10.552-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R22": [
+   {
+    "trial_id": "20261209_093330",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:34:43.091-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R23": [
+   {
+    "trial_id": "20261209_093604",
+    "result": "fail",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:40:06.381-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R24": [
+   {
+    "trial_id": "20261209_094101",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:42:13.404-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R25": [
+   {
+    "trial_id": "20261209_094302",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T09:44:05.341-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R26": [
+   {
+    "trial_id": "20261209_131221",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T13:13:54.917-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R27": [
+   {
+    "trial_id": "20261209_131437",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T13:15:42.386-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R28": [
+   {
+    "trial_id": "20261209_131630",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-09T13:18:01.302-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R29": [
+   {
+    "trial_id": "20261209_131835",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-09T13:19:25.234-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261209_132032",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-09T13:21:58.620-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S1-R30": [
+   {
+    "trial_id": "20261209_132222",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-09T13:24:13.531-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R01": [
+   {
+    "trial_id": "20261211_125545",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T12:56:48.480-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_125716",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T12:58:15.369-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R02": [
+   {
+    "trial_id": "20261211_125857",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:00:10.304-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R03": [
+   {
+    "trial_id": "20261211_130031",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:01:21.004-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_130155",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:03:17.420-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R04": [
+   {
+    "trial_id": "20261211_130358",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:05:19.411-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R05": [
+   {
+    "trial_id": "20261211_130555",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:06:44.636-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_130711",
+    "result": "fail",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:10:58.894-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R06": [
+   {
+    "trial_id": "20261211_131137",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:13:20.478-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R07": [
+   {
+    "trial_id": "20261211_131349",
+    "result": "success",
+    "passage": "",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:15:04.275-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R08": [
+   {
+    "trial_id": "20261211_131557",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:17:31.883-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_131809",
+    "result": "success",
+    "passage": "",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:19:08.700-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R09": [
+   {
+    "trial_id": "20261211_132006",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:21:04.384-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R10": [
+   {
+    "trial_id": "20261211_132159",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:23:11.717-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_132354",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:25:19.031-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_132611",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:36:31.474-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R11": [
+   {
+    "trial_id": "20261211_133712",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:39:06.080-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R12": [
+   {
+    "trial_id": "20261211_133923",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:40:24.584-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R13": [
+   {
+    "trial_id": "20261211_134039",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:41:53.023-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R14": [
+   {
+    "trial_id": "20261211_134208",
+    "result": "success",
+    "passage": "around",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:43:17.617-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R15": [
+   {
+    "trial_id": "20261211_134337",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:44:21.566-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_134518",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:46:08.166-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R16": [
+   {
+    "trial_id": "20261211_134624",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:47:44.499-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_134752",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:48:45.327-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R17": [
+   {
+    "trial_id": "20261211_134858",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:50:29.311-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R18": [
+   {
+    "trial_id": "20261211_135109",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:52:28.326-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R19": [
+   {
+    "trial_id": "20261211_135242",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:53:28.094-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R20": [
+   {
+    "trial_id": "20261211_135343",
+    "result": "success",
+    "passage": "through",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:54:41.761-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R21": [
+   {
+    "trial_id": "20261211_135457",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:56:02.315-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R22": [
+   {
+    "trial_id": "20261211_135620",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T13:56:36.522-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_135702",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T13:57:57.747-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R23": [
+   {
+    "trial_id": "20261211_135815",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:00:00.831-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R24": [
+   {
+    "trial_id": "20261211_140019",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:01:20.223-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R25": [
+   {
+    "trial_id": "20261211_140139",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:02:53.655-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R26": [
+   {
+    "trial_id": "20261211_140311",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T14:04:14.421-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_140424",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T14:05:46.242-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_141106",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T14:13:13.468-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_141330",
+    "result": "success",
+    "passage": "through",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:15:19.480-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R27": [
+   {
+    "trial_id": "20261211_141533",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:16:30.126-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R28": [
+   {
+    "trial_id": "20261211_141651",
+    "result": "success",
+    "passage": "through",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:18:23.293-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R29": [
+   {
+    "trial_id": "20261211_141908",
+    "result": "success",
+    "passage": "through",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:20:49.085-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S2-R30": [
+   {
+    "trial_id": "20261211_142104",
+    "result": "success",
+    "passage": "through",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T14:22:10.217-05:00",
+    "source": "dashboard"
+   }
+  ],
+  "S3-R01": [
+   {
+    "trial_id": "20261211_155903",
+    "result": "success",
+    "passage": "did not follow predefined path",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:00:28.375-05:00",
+    "source": "dashboard",
+    "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R02": [
+   {
+    "trial_id": "20261211_160134",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:03:21.225-05:00",
+    "source": "dashboard",
+    "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R03": [
+   {
+    "trial_id": "20261211_160339",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:04:52.933-05:00",
+    "source": "dashboard",
+    "passage_fixed": "cleared by operator 2026-12-12: no gap in Set 3 (condition none)",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R04": [
+   {
+    "trial_id": "20261211_160510",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:07:34.015-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R05": [
+   {
+    "trial_id": "20261211_161010",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:11:23.758-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R06": [
+   {
+    "trial_id": "20261211_161146",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:12:42.822-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R07": [
+   {
+    "trial_id": "20261211_161256",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:13:55.688-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R08": [
+   {
+    "trial_id": "20261211_161416",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:15:23.117-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R09": [
+   {
+    "trial_id": "20261211_161539",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:17:01.388-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R10": [
+   {
+    "trial_id": "20261211_161716",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T16:17:53.601-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_161829",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:19:56.814-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R11": [
+   {
+    "trial_id": "20261211_162014",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:21:08.659-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R12": [
+   {
+    "trial_id": "20261211_162158",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "Dijkstra",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:23:22.322-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R13": [
+   {
+    "trial_id": "20261211_162537",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:27:05.116-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R14": [
+   {
+    "trial_id": "20261211_162722",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:28:23.885-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R15": [
+   {
+    "trial_id": "20261211_162838",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:29:59.339-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R16": [
+   {
+    "trial_id": "20261211_163016",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "HybridAStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:31:29.480-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R17": [
+   {
+    "trial_id": "20261211_163149",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:33:03.220-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R18": [
+   {
+    "trial_id": "20261211_163319",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:34:45.194-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R19": [
+   {
+    "trial_id": "20261211_163501",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:36:11.946-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R20": [
+   {
+    "trial_id": "20261211_163636",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:37:30.947-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R21": [
+   {
+    "trial_id": "20261211_163748",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:38:56.928-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R22": [
+   {
+    "trial_id": "20261211_163919",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:40:31.000-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R23": [
+   {
+    "trial_id": "20261211_164124",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:43:05.027-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R24": [
+   {
+    "trial_id": "20261211_164323",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:44:43.438-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R25": [
+   {
+    "trial_id": "20261211_164522",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:46:36.299-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R26": [
+   {
+    "trial_id": "20261211_164653",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:48:12.027-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R27": [
+   {
+    "trial_id": "20261211_164827",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "GridBased",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:49:36.786-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R28": [
+   {
+    "trial_id": "20261211_164952",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "ThetaStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:51:01.075-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R29": [
+   {
+    "trial_id": "20261211_165127",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRTStar",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:52:25.956-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ],
+  "S3-R30": [
+   {
+    "trial_id": "20261211_165241",
+    "result": "discarded",
+    "note": "operator_abort",
+    "wall": "2026-12-11T16:53:38.866-05:00",
+    "source": "dashboard"
+   },
+   {
+    "trial_id": "20261211_165420",
+    "result": "success",
+    "passage": "predefined path",
+    "planner": "RRT",
+    "planner_verified": true,
+    "wall": "2026-12-11T16:55:12.222-05:00",
+    "source": "dashboard",
+    "passage_set": "filled by operator request 2026-12-12 (Set 3, no gap)"
+   }
+  ]
+ },
+ "flags": {},
+ "started": "2026-12-07T04:24:56.833-05:00",
+ "generation": 2,
+ "archived": {
+  "S2_try1_20261211": {
+   "S2-R01": [
+    {
+     "trial_id": "20261210_113302",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T11:34:15.046-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_113429",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T11:35:34.440-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_113548",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T11:37:14.293-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_113749",
+     "result": "success",
+     "passage": "through",
+     "planner": "RRT",
+     "planner_verified": true,
+     "wall": "2026-12-10T11:39:15.993-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R02": [
+    {
+     "trial_id": "20261210_114016",
+     "result": "success",
+     "passage": "around",
+     "planner": "GridBased",
+     "planner_verified": true,
+     "wall": "2026-12-10T11:41:44.992-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R05": [
+    {
+     "trial_id": "20261210_120256",
+     "result": "success",
+     "passage": "through",
+     "planner": "RRTStar",
+     "planner_verified": true,
+     "wall": "2026-12-10T12:05:47.149-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R07": [
+    {
+     "trial_id": "20261210_120705",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T12:08:22.931-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_143841",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T14:41:08.539-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_150245",
+     "result": "success",
+     "passage": "through",
+     "planner": "RRT",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:04:18.626-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R03": [
+    {
+     "trial_id": "20261210_144153",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T14:43:34.082-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_144408",
+     "result": "success",
+     "passage": "through",
+     "planner": "RRTStar",
+     "planner_verified": true,
+     "wall": "2026-12-10T14:45:10.399-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R04": [
+    {
+     "trial_id": "20261210_144549",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T14:47:18.603-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_144801",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T14:49:12.276-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_145637",
+     "result": "success",
+     "passage": "through",
+     "planner": "GridBased",
+     "planner_verified": true,
+     "wall": "2026-12-10T14:57:52.352-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R06": [
+    {
+     "trial_id": "20261210_145952",
+     "result": "success",
+     "passage": "through",
+     "planner": "Dijkstra",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:02:17.851-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R08": [
+    {
+     "trial_id": "20261210_150447",
+     "result": "success",
+     "passage": "around",
+     "planner": "GridBased",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:05:52.941-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R09": [
+    {
+     "trial_id": "20261210_150635",
+     "result": "success",
+     "passage": "",
+     "planner": "Dijkstra",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:09:36.107-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R10": [
+    {
+     "trial_id": "20261210_151025",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:13:59.822-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_151409",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:15:00.140-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_151533",
+     "result": "success",
+     "passage": "through",
+     "planner": "RRT",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:16:45.927-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R11": [
+    {
+     "trial_id": "20261210_151748",
+     "result": "success",
+     "passage": "through",
+     "planner": "ThetaStar",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:19:41.161-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R12": [
+    {
+     "trial_id": "20261210_152023",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:21:56.513-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_152238",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:23:39.554-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_152412",
+     "result": "success",
+     "passage": "through",
+     "planner": "ThetaStar",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:25:59.151-05:00",
+     "source": "dashboard"
+    }
+   ],
+   "S2-R13": [
+    {
+     "trial_id": "20261210_152629",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:27:46.012-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_152816",
+     "result": "discarded",
+     "note": "operator_abort",
+     "wall": "2026-12-10T15:30:11.194-05:00",
+     "source": "dashboard"
+    },
+    {
+     "trial_id": "20261210_153019",
+     "result": "success",
+     "passage": "through",
+     "planner": "Dijkstra",
+     "planner_verified": true,
+     "wall": "2026-12-10T15:31:39.297-05:00",
+     "source": "dashboard"
+    }
+   ]
+  }
+ }
+}
