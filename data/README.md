@@ -18,6 +18,7 @@
 | `2026-12-12_PhaseA_Set3` | Phase A Set 3, no obstacle, 30 runs | training |
 | `2026-12-12_PhaseA_Set4` | Phase A Set 4, no obstacle, 30 runs | training |
 | `2026-12-13_PhaseA_Set5` | Phase A Set 5, static unmapped box, 30 runs | training |
+| `2026-12-14_PhaseA_Set6` | Phase A Set 6, static unmapped box, 30 runs (completes 180) | training |
 
 Each Phase A folder has: `trials_PhaseA_SetN_all.csv` (87 columns), `raw/` (trials, timeseries, paths, costmaps), `logs/` (run log, plan, setup, discards, events, candidates, sessions, checks), `map/`, `snapshot/` (full Pi copy) and a README with results and caveats.
 
